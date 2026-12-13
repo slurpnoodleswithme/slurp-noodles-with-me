@@ -7,7 +7,7 @@
 <meta property="og:title" content="Slurp Noodles With Me — Ramen Lab & Sushi Catering">
 <meta property="og:description" content="Autorskie kalkulatory tare, rzemieślnicze przepisy na makaron ramen, kimchi i catering sushi w Łodzi.">
 <meta property="og:image" content="https://slurpnoodleswithme.github.io/slurp-noodles-with-me/icon-512.png">
-  
+
 <!-- Twitter Cards -->
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:url" content="https://slurpnoodleswithme.github.io/slurp-noodles-with-me/">
@@ -138,7 +138,7 @@ footer{text-align:center;border-top:1px solid var(--border);padding:30px 20px 10
       <div class="card" onclick="showPage('orenji', document.getElementById('btn-orenji'))">
         <div class="card-icon">🍊</div>
         <h3>Shio Orenji</h3>
-        <p>Tare Shio Orenji — przelicznik rzemieślniczej receptury.</p>
+        <p>Tare Orange Shio 2.0 — przelicznik rzemieślniczej receptury.</p>
       </div>
       <div class="card" onclick="showPage('yuzu', document.getElementById('btn-yuzu'))">
         <div class="card-icon">🍋</div>
@@ -192,6 +192,7 @@ footer{text-align:center;border-top:1px solid var(--border);padding:30px 20px 10
       </div>
     </div>
   </section>
+
   <!-- SHIO -->
   <section id="shio" class="page">
     <h1>🧂 Shio Tare Calculator</h1>
@@ -214,17 +215,16 @@ footer{text-align:center;border-top:1px solid var(--border);padding:30px 20px 10
   <!-- ORENJI -->
   <section id="orenji" class="page">
     <h1>🍊 Shio Orenji</h1>
-    <p class="intro">Tare Shio Orenji 2.0. Receptura bazowa oparta na 3500 ml Katsoubushi dashi.</p>
+    <p class="intro">Tare Orange Shio 2.0 — przelicznik oparty na ilości Katsoubushi dashi (baza: 2800 ml; cukry można dawać różne).</p>
     <div class="lab-card">
       <h2>Skalowanie receptury</h2>
       <div class="scale-box">
-        <div class="field"><label>Katsoubushi dashi — ml</label><input id="orenjiDashi" type="text" value="3500"></div>
+        <div class="field"><label>Ilość dashi — ml</label><input id="orenjiDashi" type="text" value="2800"></div>
         <button class="calculate" onclick="calculateOrenji()">PRZELICZ</button>
       </div>
       <div id="orenjiTable"></div>
     </div>
   </section>
-
   <!-- YUZU -->
   <section id="yuzu" class="page">
     <h1>🍋 Yuzu Kosho Tare</h1>
@@ -478,21 +478,15 @@ function calculateShio(){
 }
 
 function calculateOrenji(){
-  const baseDashi = 3500;
   const dashi = parseVal('orenjiDashi');
-  const ratio = dashi / baseDashi;
 
   const items = [
-    { name: "Katsoubushi dashi", val: 3500 * ratio, unit: "ml" },
-    { name: "Sól", val: 560 * ratio, unit: "g" },
-    { name: "Sake", val: 350 * ratio, unit: "ml" },
-    { name: "Mirin", val: 350 * ratio, unit: "ml" },
-    { name: "Jabłko", val: 1 * ratio, unit: "szt" },
-    { name: "Sok z pomarańczy", val: 350 * ratio, unit: "ml" },
-    { name: "Kombu", val: 35 * ratio, unit: "g" },
-    { name: "Czosnek", val: 35 * ratio, unit: "g" },
-    { name: "Imbir", val: 35 * ratio, unit: "g" },
-    { name: "Ocet ryżowy", val: 70 * ratio, unit: "ml" }
+    { name: "Katsoubushi dashi", val: dashi * 1.000000, unit: "ml" },
+    { name: "Cukier", val: dashi * 0.085036, unit: "g" },
+    { name: "Ocet yuzu ponzu (żółty cytrusowy ocet)", val: dashi * 0.033298, unit: "ml" },
+    { name: "Shiro shoyu (sos pszeniczny)", val: dashi * 0.066331, unit: "ml" },
+    { name: "Sól pomarańczowa", val: dashi * 0.160520, unit: "g" },
+    { name: "MSG", val: dashi * 0.020032, unit: "g" }
   ];
 
   renderTable('orenjiTable', items);
