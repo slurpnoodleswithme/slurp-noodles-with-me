@@ -1340,5 +1340,24 @@ window.addEventListener('DOMContentLoaded',()=>{
 });
 
 </script>
+
+<!-- RAMEN LAB - SERVICE WORKER -->
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js')
+      .then(reg => {
+        console.log('RAMEN LAB PWA aktywne:', reg.scope);
+      })
+      .catch(err => {
+        console.error('Błąd Service Workera:', err);
+      });
+  });
+}
+</script>
+
+</body>
+</html>
+
 </body>
 </html>
