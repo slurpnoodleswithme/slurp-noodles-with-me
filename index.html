@@ -225,10 +225,10 @@ footer{text-align:center;border-top:1px solid var(--border);padding:30px 20px 10
       <div id="orenjiTable"></div>
     </div>
   </section>
-  <!-- YUZU -->
+   <!-- YUZU -->
   <section id="yuzu" class="page">
     <h1>🍋 Yuzu Kosho Tare</h1>
-    <p class="intro">Tare Yuzu Kosho — skalowanie według ilości Tsuyu.</p>
+    <p class="intro">Receptura na 3 litry Yuzu Tare — skalowanie według ilości Tsuyu (baza: 508 g Tsuyu).</p>
     <div class="lab-card">
       <h2>Skalowanie receptury</h2>
       <div class="scale-box">
@@ -239,7 +239,7 @@ footer{text-align:center;border-top:1px solid var(--border);padding:30px 20px 10
     </div>
   </section>
 
-  <!-- SHOYU -->
+ <!-- SHOYU -->
   <section id="shoyu" class="page">
     <h1>🍶 Golden Shoyu Aojiso</h1>
     <p class="intro">Golden Shoyu Tare z Shiro Tamari, Yamasa Koikuchi, Kousyo Aojiso, Ume su, Choya, Sake, Muscovado, MSG, Niboshi Dashi 10% i solą pomarańczową.</p>
@@ -491,19 +491,19 @@ function calculateOrenji(){
 
   renderTable('orenjiTable', items);
 }
-
 function calculateYuzu(){
   const baseTsuyu = 508;
   const tsuyu = parseVal('yuzuTsuyu');
   const ratio = tsuyu / baseTsuyu;
 
   const items = [
+    { name: "Tokujo/Shoda albo koikuchi (sos sojowy shoyu)", val: 1525 * ratio, unit: "g" },
     { name: "Tsuyu", val: 508 * ratio, unit: "g" },
-    { name: "Sok z cytryny", val: 140 * ratio, unit: "g" },
-    { name: "Yuzu kosho", val: 70 * ratio, unit: "g" },
-    { name: "Sól", val: 90 * ratio, unit: "g" },
-    { name: "Cukier", val: 20 * ratio, unit: "g" },
-    { name: "Sake", val: 50 * ratio, unit: "g" }
+    { name: "Ponzu Yuzu", val: 508 * ratio, unit: "g" },
+    { name: "Cukier", val: 254 * ratio, unit: "g" },
+    { name: "Ocet czarny", val: 81 * ratio, unit: "g" },
+    { name: "Yuzu Paste", val: 71 * ratio, unit: "g" },
+    { name: "MSG", val: 51 * ratio, unit: "g" }
   ];
 
   renderTable('yuzuTable', items);
