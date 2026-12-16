@@ -1,23 +1,6 @@
 <!DOCTYPE html>
 <html lang="pl">
 <head>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "WebApplication",
-  "name": "Slurp Noodles With Me — Ramen Lab",
-  "url": "https://slurpnoodleswithme.github.io/slurp-noodles-with-me/",
-  "description": "Kalkulatory receptur, zasolenia tare, wywarów, olejów aromatycznych oraz makaronu alkalicznego.",
-  "applicationCategory": "LifestyleApplication",
-  "operatingSystem": "Any",
-  "inLanguage": "pl",
-  "offers": {
-    "@type": "Offer",
-    "price": "0",
-    "priceCurrency": "PLN"
-  }
-}
-</script>
 <!-- Open Graph / Social Media Meta Tags -->
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://slurpnoodleswithme.github.io/slurp-noodles-with-me/">
@@ -126,6 +109,7 @@ footer{text-align:center;border-top:1px solid var(--border);padding:30px 20px 10
   <button id="btn-orenji" class="nav-btn" onclick="showPage('orenji',this)">🍊 Shio Orenji</button>
   <button id="btn-yuzu" class="nav-btn" onclick="showPage('yuzu',this)">🍋 Yuzu Kosho</button>
   <button id="btn-shoyu" class="nav-btn" onclick="showPage('shoyu',this)">🍶 Shoyu</button>
+  <button id="btn-fuyu" class="nav-btn" onclick="showPage('fuyu',this)">🍁 Fuyu Spice</button>
   <button id="btn-miso" class="nav-btn" onclick="showPage('miso',this)">🥢 Miso</button>
   <button id="btn-sakura" class="nav-btn" onclick="showPage('sakura',this)">🌸 Sakura Shoyu</button>
   <button id="btn-noodles" class="nav-btn" onclick="showPage('noodles',this)">🍜 Makaron</button>
@@ -166,6 +150,11 @@ footer{text-align:center;border-top:1px solid var(--border);padding:30px 20px 10
         <div class="card-icon">🍶</div>
         <h3>Golden Shoyu Aojiso</h3>
         <p>Shoyu Tare na Shiro Tamari, Yamasa Koikuchi, Choya, Sake, Ume su, Muscovado i Kousyo Aojiso.</p>
+      </div>
+      <div class="card" onclick="showPage('fuyu', document.getElementById('btn-fuyu'))">
+        <div class="card-icon">🍁</div>
+        <h3>Fuyu Spice Shōyu Tare</h3>
+        <p>Zimowa, korzenna shōyu tare na Tokujō i Koikuchi shōyu, sake, czarnym occie, herbacie zimowej i pomarańczy.</p>
       </div>
       <div class="card" onclick="showPage('miso', document.getElementById('btn-miso'))">
         <div class="card-icon">🥢</div>
@@ -242,10 +231,11 @@ footer{text-align:center;border-top:1px solid var(--border);padding:30px 20px 10
       <div id="orenjiTable"></div>
     </div>
   </section>
-   <!-- YUZU -->
+
+  <!-- YUZU -->
   <section id="yuzu" class="page">
     <h1>🍋 Yuzu Kosho Tare</h1>
-    <p class="intro">Receptura na 3 litry Yuzu Tare — skalowanie według ilości Tsuyu (baza: 508 g Tsuyu).</p>
+    <p class="intro">Tare Yuzu Kosho — skalowanie według ilości Tsuyu.</p>
     <div class="lab-card">
       <h2>Skalowanie receptury</h2>
       <div class="scale-box">
@@ -256,7 +246,7 @@ footer{text-align:center;border-top:1px solid var(--border);padding:30px 20px 10
     </div>
   </section>
 
- <!-- SHOYU -->
+  <!-- SHOYU -->
   <section id="shoyu" class="page">
     <h1>🍶 Golden Shoyu Aojiso</h1>
     <p class="intro">Golden Shoyu Tare z Shiro Tamari, Yamasa Koikuchi, Kousyo Aojiso, Ume su, Choya, Sake, Muscovado, MSG, Niboshi Dashi 10% i solą pomarańczową.</p>
@@ -268,6 +258,20 @@ footer{text-align:center;border-top:1px solid var(--border);padding:30px 20px 10
       </div>
       <div id="shoyuTable"></div>
       <div class="highlight" id="shoyuBowlParams"></div>
+    </div>
+  </section>
+
+  <!-- FUYU SPICE SHOYU -->
+  <section id="fuyu" class="page">
+    <h1>🍁 Fuyu Spice Shōyu Tare</h1>
+    <p class="intro">Zimowa, korzenna shōyu tare na bazie Tokujō i Koikuchi shōyu, sake, czarnego octu, herbaty zimowej, pomarańczy, anyżu oraz cynamonu.</p>
+    <div class="lab-card">
+      <h2>Skalowanie receptury</h2>
+      <div class="scale-box">
+        <div class="field"><label>Tokujō shōyu — ml</label><input id="fuyuTokujo" type="text" value="2846"></div>
+        <button class="calculate" onclick="calculateFuyu()">PRZELICZ</button>
+      </div>
+      <div id="fuyuTable"></div>
     </div>
   </section>
 
@@ -284,7 +288,6 @@ footer{text-align:center;border-top:1px solid var(--border);padding:30px 20px 10
       <div id="misoTable"></div>
     </div>
   </section>
-
   <!-- SAKURA -->
   <section id="sakura" class="page">
     <h1>🌸 Sakura Shoyu</h1>
@@ -376,6 +379,7 @@ footer{text-align:center;border-top:1px solid var(--border);padding:30px 20px 10
       </p>
     </div>
   </section>
+
   <!-- YUZU PONZU RECIPE PAGE -->
   <section id="ponzu" class="page">
     <button class="back-btn" onclick="showPage('recipes')">← Powrót do przepisów</button>
@@ -453,7 +457,6 @@ footer{text-align:center;border-top:1px solid var(--border);padding:30px 20px 10
     </div>
   </section>
 </main>
-
 <footer>
   SLURP NOODLES WITH ME — RAMEN LAB & SUSHI CATERING ŁÓDŹ
 </footer>
@@ -508,19 +511,19 @@ function calculateOrenji(){
 
   renderTable('orenjiTable', items);
 }
+
 function calculateYuzu(){
   const baseTsuyu = 508;
   const tsuyu = parseVal('yuzuTsuyu');
   const ratio = tsuyu / baseTsuyu;
 
   const items = [
-    { name: "Tokujo/Shoda albo koikuchi (sos sojowy shoyu)", val: 1525 * ratio, unit: "g" },
     { name: "Tsuyu", val: 508 * ratio, unit: "g" },
-    { name: "Ponzu Yuzu", val: 508 * ratio, unit: "g" },
-    { name: "Cukier", val: 254 * ratio, unit: "g" },
-    { name: "Ocet czarny", val: 81 * ratio, unit: "g" },
-    { name: "Yuzu Paste", val: 71 * ratio, unit: "g" },
-    { name: "MSG", val: 51 * ratio, unit: "g" }
+    { name: "Sok z cytryny", val: 140 * ratio, unit: "g" },
+    { name: "Yuzu kosho", val: 70 * ratio, unit: "g" },
+    { name: "Sól", val: 90 * ratio, unit: "g" },
+    { name: "Cukier", val: 20 * ratio, unit: "g" },
+    { name: "Sake", val: 50 * ratio, unit: "g" }
   ];
 
   renderTable('yuzuTable', items);
@@ -549,6 +552,28 @@ function calculateShoyu(){
   const bowlHTML = `<div class="highlight-title">Parametry miski Shoyu:</div>
   Pojemność wywaru: 350 ml<br>Ilość tare: 35 ml<br>Docelowa zasolenie miski: ~1.45%`;
   document.getElementById('shoyuBowlParams').innerHTML = bowlHTML;
+}
+
+function calculateFuyu(){
+  const baseTokujo = 2846;
+  const tokujo = parseVal('fuyuTokujo');
+  const ratio = tokujo / baseTokujo;
+
+  const items = [
+    { name: "Tokujō shōyu", val: 2846 * ratio, unit: "ml" },
+    { name: "Koikuchi shōyu", val: 2846 * ratio, unit: "ml" },
+    { name: "Sake", val: 2846 * ratio, unit: "g" },
+    { name: "Herbata zimowa", val: 517 * ratio, unit: "g" },
+    { name: "Sól pomarańczowa", val: 323 * ratio, unit: "g" },
+    { name: "Ocet czarny", val: 233 * ratio, unit: "ml" },
+    { name: "Sok pomarańczowy", val: 142 * ratio, unit: "ml" },
+    { name: "MSG", val: 91 * ratio, unit: "g" },
+    { name: "Skórka pomarańczowa", val: 52 * ratio, unit: "g" },
+    { name: "Anyż gwiaździsty", val: 52 * ratio, unit: "szt." },
+    { name: "Laska cynamonu", val: 52 * ratio, unit: "szt." }
+  ];
+
+  renderTable('fuyuTable', items);
 }
 
 function calculateMiso(){
@@ -668,6 +693,7 @@ window.onload = function(){
   calculateOrenji();
   calculateYuzu();
   calculateShoyu();
+  calculateFuyu();
   calculateMiso();
   calculateSakura();
   calculateNoodles();
