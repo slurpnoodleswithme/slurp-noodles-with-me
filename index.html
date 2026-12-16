@@ -1,694 +1,1297 @@
+
 <!DOCTYPE html>
 <html lang="pl">
 <head>
-<!-- Open Graph / Social Media Meta Tags -->
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://slurpnoodleswithme.github.io/slurp-noodles-with-me/">
-<meta property="og:title" content="Slurp Noodles With Me — Ramen Lab & Sushi Catering">
-<meta property="og:description" content="Autorskie kalkulatory tare, rzemieślnicze przepisy na makaron ramen, kimchi i catering sushi w Łodzi.">
-<meta property="og:image" content="https://slurpnoodleswithme.github.io/slurp-noodles-with-me/icon-512.png">
-
-<!-- Twitter Cards -->
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:url" content="https://slurpnoodleswithme.github.io/slurp-noodles-with-me/">
-<meta name="twitter:title" content="Slurp Noodles With Me — Ramen Lab & Sushi Catering">
-<meta name="twitter:description" content="Autorskie kalkulatory tare, rzemieślnicze przepisy na makaron ramen, kimchi i catering sushi w Łodzi.">
-<meta name="twitter:image" content="https://slurpnoodleswithme.github.io/slurp-noodles-with-me/icon-512.png">
-
-<!-- PWA Manifest & Meta -->
-<link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#e63946">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#11100f">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="RAMEN LAB">
-<link rel="canonical" href="https://slurpnoodleswithme.github.io/slurp-noodles-with-me/">
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Slurp Noodles With Me — Ramen Lab & Catering Sushi Łódź</title>
-<meta name="description" content="Ramen Lab — autorskie receptury na tare, domowy makaron ramen, kimchi z czosnkiem niedźwiedzim, skrzydełka a'la KFC oraz profesjonalny catering sushi i live-cooking omakase w Łodzi.">
-<meta name="keywords" content="ramen, tare, makaron ramen, domowy makaron, shio, shoyu, miso, skrzydełka KFC, karaage, catering sushi, sushi Łódź, omakase, live-cooking, sushi chef, #tare, #ramen, #makaronramen">
+<link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-512.png">
+<link rel="canonical" href="https://slurpnoodleswithme.github.io/slurp-noodles-with-me/">
+
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://slurpnoodleswithme.github.io/slurp-noodles-with-me/">
+<meta property="og:title" content="Slurp Noodles With Me — Ramen Lab">
+<meta property="og:description" content="Autorskie receptury, kalkulatory tare, ramen i kuchenne laboratorium smaku.">
+<meta property="og:image" content="https://slurpnoodleswithme.github.io/slurp-noodles-with-me/icon-512.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Slurp Noodles With Me — Ramen Lab">
+<meta name="twitter:description" content="Autorskie receptury i kalkulatory gastronomiczne.">
+<meta name="twitter:image" content="https://slurpnoodleswithme.github.io/slurp-noodles-with-me/icon-512.png">
+
+<title>Slurp Noodles With Me — Ramen Lab</title>
+<meta name="description" content="Ramen Lab — autorskie receptury tare, ramen, makaron, fermentacje i kuchnia japońska.">
+<meta name="keywords" content="ramen, tare, shio, shoyu, miso, makaron ramen, kimchi, ponzu, sushi, Łódź">
+
 <style>
 :root{
-  --bg:#0d0d0d;
-  --card:#171717;
-  --text:#f5f5f5;
-  --muted:#999;
-  --accent:#e63946;
-  --accent2:#ff6b35;
-  --border:#303030;
+  --bg:#0d0e0e;
+  --surface:#151716;
+  --surface2:#1b1e1c;
+  --surface3:#222522;
+  --text:#f4f1eb;
+  --muted:#969b94;
+  --accent:#e7a34b;
+  --accent2:#f06b45;
+  --border:#303530;
+  --success:#8dbb8b;
+  --danger:#e56b62;
+  --radius:18px;
+  --shadow:0 12px 35px rgba(0,0,0,.22);
 }
+
 *{box-sizing:border-box;}
-html{scroll-behavior:smooth;}
-body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif;}
-header{text-align:center;padding:35px 20px 25px;border-bottom:1px solid var(--border);cursor:pointer;}
-.logo{font-size:32px;font-weight:900;letter-spacing:1px;}
-.subtitle{color:var(--muted);margin-top:8px;font-size:14px;}
-nav{position:sticky;top:0;z-index:100;background:rgba(13,13,13,.97);border-bottom:1px solid var(--border);display:flex;justify-content:flex-start;gap:8px;padding:10px;overflow-x:auto;-webkit-overflow-scrolling:touch;}
-.nav-btn{background:#181818;color:#ddd;border:1px solid #303030;border-radius:10px;padding:10px 14px;cursor:pointer;white-space:nowrap;font-size:14px;flex-shrink:0;}
-.nav-btn:hover{border-color:var(--accent);}
-.nav-btn.active{background:var(--accent);border-color:var(--accent);color:white;}
-main{max-width:1100px;margin:auto;padding:25px 18px 220px;}
-.page{display:none;}
+
+html{
+  scroll-behavior:smooth;
+  scroll-padding-top:90px;
+}
+
+body{
+  margin:0;
+  background:
+    radial-gradient(ellipse at 50% -20%,rgba(231,163,75,.09),transparent 48%),
+    var(--bg);
+  color:var(--text);
+  font-family:Inter,Arial,Helvetica,sans-serif;
+  line-height:1.55;
+}
+
+button,input{font:inherit;}
+
+header{
+  text-align:center;
+  padding:42px 18px 30px;
+  border-bottom:1px solid var(--border);
+  cursor:pointer;
+  background:linear-gradient(180deg,rgba(255,255,255,.025),transparent);
+}
+
+.logo{
+  font-size:clamp(23px,5vw,36px);
+  font-weight:900;
+  letter-spacing:1.5px;
+}
+
+.subtitle{
+  color:var(--muted);
+  margin-top:10px;
+  font-size:11px;
+  letter-spacing:2px;
+  text-transform:uppercase;
+}
+
+.header-line{
+  width:55px;
+  height:3px;
+  background:linear-gradient(90deg,var(--accent),var(--accent2));
+  border-radius:5px;
+  margin:18px auto 0;
+}
+
+nav{
+  position:sticky;
+  top:0;
+  z-index:100;
+  background:rgba(13,14,14,.94);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--border);
+  display:flex;
+  justify-content:flex-start;
+  gap:8px;
+  padding:11px max(14px,calc((100vw - 1100px)/2));
+  overflow-x:auto;
+  -webkit-overflow-scrolling:touch;
+  scrollbar-width:thin;
+  scrollbar-color:#514332 transparent;
+}
+
+.nav-btn{
+  background:var(--surface);
+  color:#c8cbc5;
+  border:1px solid var(--border);
+  border-radius:11px;
+  padding:10px 15px;
+  cursor:pointer;
+  white-space:nowrap;
+  font-size:13px;
+  font-weight:600;
+  flex-shrink:0;
+  transition:.2s ease;
+}
+
+.nav-btn:hover{
+  border-color:var(--accent);
+  color:var(--text);
+}
+
+.nav-btn.active{
+  background:linear-gradient(135deg,#d88e37,#ef7545);
+  border-color:transparent;
+  color:#17130e;
+  box-shadow:0 4px 16px rgba(231,163,75,.17);
+}
+
+main{
+  max-width:1120px;
+  margin:auto;
+  padding:30px 20px 120px;
+}
+
+.page{display:none;animation:pageIn .25s ease;}
 .page.active{display:block;}
-h1{font-size:30px;margin-top:10px;}
-h2, h3{margin-top:0;}
-.intro{color:var(--muted);line-height:1.6;}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:25px;margin-bottom:40px;}
-.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:22px;cursor:pointer;transition:.2s;}
-.card:hover{transform:translateY(-3px);border-color:var(--accent);}
-.card-icon{font-size:38px;margin-bottom:12px;}
-.card h3{margin-bottom:8px;}
-.card p{color:var(--muted);line-height:1.5;font-size:14px;}
-.lab-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:22px;margin-top:20px;margin-bottom:60px;}
-.calculator{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
-.field{display:flex;flex-direction:column;gap:7px;}
-.field label{color:#ccc;font-size:14px;}
-.field input{width:100%;background:#0b0b0b;color:white;border:1px solid #383838;border-radius:10px;padding:13px;font-size:16px;outline:none;}
-.field input:focus{border-color:var(--accent);}
+
+@keyframes pageIn{
+  from{opacity:0;transform:translateY(7px);}
+  to{opacity:1;transform:translateY(0);}
+}
+
+h1{
+  font-size:clamp(25px,4vw,34px);
+  line-height:1.2;
+  margin:10px 0 14px;
+  letter-spacing:-.7px;
+}
+
+h2{font-size:21px;margin-top:0;}
+h3{font-size:17px;margin-top:0;}
+
+.intro{
+  color:var(--muted);
+  line-height:1.75;
+  max-width:850px;
+  font-size:15px;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+  gap:15px;
+  margin-top:28px;
+  margin-bottom:40px;
+}
+
+.card{
+  position:relative;
+  overflow:hidden;
+  background:linear-gradient(145deg,var(--surface2),var(--surface));
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:23px;
+  cursor:pointer;
+  transition:transform .2s,border-color .2s,box-shadow .2s;
+}
+
+.card:after{
+  content:"";
+  position:absolute;
+  width:90px;
+  height:90px;
+  right:-45px;
+  top:-45px;
+  border-radius:50%;
+  background:rgba(231,163,75,.07);
+  pointer-events:none;
+}
+
+.card:hover{
+  transform:translateY(-3px);
+  border-color:rgba(231,163,75,.55);
+  box-shadow:var(--shadow);
+}
+
+.card-icon{font-size:34px;margin-bottom:15px;}
+.card h3{margin-bottom:7px;}
+.card p{color:var(--muted);line-height:1.6;font-size:13px;margin:0;}
+
+.lab-card{
+  background:linear-gradient(145deg,#191c1a,#131514);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:clamp(17px,3vw,26px);
+  margin-top:22px;
+  margin-bottom:45px;
+  box-shadow:var(--shadow);
+}
+
+.calculator{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:17px;
+}
+
+.field{
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+
+.field label{
+  color:#c6c8c1;
+  font-size:13px;
+  font-weight:600;
+}
+
+.field input{
+  width:100%;
+  background:#0d100e;
+  color:var(--text);
+  border:1px solid #3a403a;
+  border-radius:11px;
+  padding:14px;
+  font-size:16px;
+  outline:none;
+  transition:border-color .2s,box-shadow .2s;
+}
+
+.field input:focus{
+  border-color:var(--accent);
+  box-shadow:0 0 0 3px rgba(231,163,75,.10);
+}
+
 .full{grid-column:1/-1;}
-button.calculate{background:var(--accent);color:white;border:0;border-radius:10px;padding:14px 20px;font-weight:bold;font-size:15px;cursor:pointer;}
-button.calculate:hover{background:#ff4d5a;}
-.back-btn{background:#222;color:#fff;border:1px solid var(--border);border-radius:8px;padding:8px 14px;cursor:pointer;margin-bottom:15px;}
-.back-btn:hover{background:var(--accent);}
-.result{margin-top:20px;background:#0a0a0a;border:1px solid var(--border);border-radius:14px;padding:20px;}
-.result-label{color:var(--muted);margin-bottom:6px;}
-.result-value{font-size:34px;font-weight:900;}
-.recipe-table{width:100%;border-collapse:collapse;margin-top:15px;}
-.recipe-table th,.recipe-table td{padding:12px 10px;border-bottom:1px solid var(--border);text-align:left;}
-.recipe-table th{color:#aaa;font-size:13px;}
-.recipe-table td:last-child,.recipe-table th:last-child{text-align:right;}
-.recipe-total{font-weight:bold;color:var(--accent2);}
-.scale-box{display:flex;gap:12px;align-items:end;margin-bottom:20px;}
-.scale-box .field{max-width:300px;}
-.info{background:#141414;border-left:4px solid var(--accent);padding:14px 16px;border-radius:8px;margin:20px 0;color:#ccc;line-height:1.6;}
-.info strong{color:white;}
-.highlight{background:#101010;border:1px solid #383838;border-radius:12px;padding:16px;margin-top:18px;}
-.highlight-title{font-weight:bold;color:var(--accent2);margin-bottom:8px;}
-.tags-cloud{margin-top:20px;color:var(--muted);font-size:13px;line-height:1.8;}
-.tags-cloud span{color:var(--accent2);margin-right:8px;}
-footer{text-align:center;border-top:1px solid var(--border);padding:30px 20px 100px;color:#666;font-size:13px;}
+
+button.calculate{
+  background:linear-gradient(135deg,#e7a34b,#f07848);
+  color:#1b160f;
+  border:0;
+  border-radius:11px;
+  padding:14px 21px;
+  font-weight:900;
+  font-size:13px;
+  letter-spacing:.6px;
+  cursor:pointer;
+  transition:filter .2s,transform .2s;
+}
+
+button.calculate:hover{
+  filter:brightness(1.1);
+  transform:translateY(-1px);
+}
+
+.back-btn{
+  background:var(--surface3);
+  color:var(--text);
+  border:1px solid var(--border);
+  border-radius:9px;
+  padding:9px 14px;
+  cursor:pointer;
+  margin-bottom:15px;
+}
+
+.back-btn:hover{border-color:var(--accent);}
+
+.result{
+  margin-top:22px;
+  background:#101310;
+  border:1px solid #373d35;
+  border-radius:14px;
+  padding:20px;
+}
+
+.result-label{
+  color:var(--muted);
+  margin-bottom:6px;
+  font-size:13px;
+}
+
+.result-value{
+  font-size:clamp(27px,5vw,36px);
+  font-weight:900;
+  color:var(--accent);
+  letter-spacing:-1px;
+}
+
+.recipe-table{
+  width:100%;
+  border-collapse:collapse;
+  margin-top:16px;
+  font-size:14px;
+}
+
+.recipe-table th,.recipe-table td{
+  padding:13px 11px;
+  border-bottom:1px solid var(--border);
+  text-align:left;
+}
+
+.recipe-table th{
+  color:var(--muted);
+  font-size:11px;
+  letter-spacing:1px;
+  text-transform:uppercase;
+}
+
+.recipe-table td:last-child,.recipe-table th:last-child{
+  text-align:right;
+  white-space:nowrap;
+  font-variant-numeric:tabular-nums;
+}
+
+.recipe-table tbody tr:hover{background:rgba(255,255,255,.025);}
+
+.recipe-total{
+  font-weight:800;
+  color:var(--accent);
+  background:rgba(231,163,75,.045);
+}
+
+.scale-box{
+  display:flex;
+  gap:12px;
+  align-items:end;
+  margin-bottom:20px;
+}
+
+.scale-box .field{max-width:320px;flex:1;}
+
+.info{
+  background:#191b18;
+  border-left:3px solid var(--accent);
+  padding:15px 17px;
+  border-radius:9px;
+  margin:20px 0;
+  color:#c9ccc5;
+  line-height:1.7;
+  font-size:14px;
+}
+
+.info strong{color:var(--text);}
+
+.highlight{
+  background:linear-gradient(145deg,#1d201b,#151815);
+  border:1px solid #424438;
+  border-radius:13px;
+  padding:17px;
+  margin-top:18px;
+  color:#d5d6ce;
+  line-height:1.8;
+}
+
+.highlight-title{
+  font-weight:800;
+  color:var(--accent);
+  margin-bottom:8px;
+}
+
+.tags-cloud{
+  margin-top:20px;
+  color:var(--muted);
+  font-size:12px;
+  line-height:2;
+}
+
+.tags-cloud span{
+  color:var(--accent);
+  margin-right:9px;
+}
+
+footer{
+  text-align:center;
+  border-top:1px solid var(--border);
+  padding:30px 20px 55px;
+  color:#737970;
+  font-size:12px;
+  letter-spacing:.5px;
+}
+
 @media(max-width:700px){
   .calculator{grid-template-columns:1fr;}
   .full{grid-column:auto;}
   .scale-box{flex-direction:column;align-items:stretch;}
   .scale-box .field{max-width:none;}
-  main{padding-bottom:220px;}
+  .scale-box button{width:100%;}
+  main{padding:24px 14px 90px;}
+  .grid{grid-template-columns:1fr 1fr;gap:10px;}
+  .card{padding:16px;}
+  .card-icon{font-size:29px;}
+  .card h3{font-size:14px;}
+  .card p{font-size:12px;}
+  .recipe-table th,.recipe-table td{padding:11px 7px;font-size:12px;}
+}
+
+@media(max-width:390px){
+  .grid{grid-template-columns:1fr;}
 }
 </style>
 </head>
+
 <body>
 <header onclick="showPage('home')">
   <div class="logo">🍜 SLURP NOODLES WITH ME</div>
-  <div class="subtitle">RAMEN LAB — TARE • RECIPES • CALCULATORS • SUSHI CATERING</div>
+  <div class="subtitle">RAMEN LAB · RECIPE ENGINE · KITCHEN SCIENCE</div>
+  <div class="header-line"></div>
 </header>
 
 <nav>
-  <button id="btn-home" class="nav-btn active" onclick="showPage('home',this)">🏠 Start</button>
+  <button id="btn-home" class="nav-btn active" onclick="showPage('home',this)">⌂ Start</button>
   <button id="btn-shio" class="nav-btn" onclick="showPage('shio',this)">🧂 Shio</button>
   <button id="btn-orenji" class="nav-btn" onclick="showPage('orenji',this)">🍊 Shio Orenji</button>
   <button id="btn-yuzu" class="nav-btn" onclick="showPage('yuzu',this)">🍋 Yuzu Kosho</button>
   <button id="btn-shoyu" class="nav-btn" onclick="showPage('shoyu',this)">🍶 Shoyu</button>
   <button id="btn-fuyu" class="nav-btn" onclick="showPage('fuyu',this)">🍁 Fuyu Spice</button>
   <button id="btn-miso" class="nav-btn" onclick="showPage('miso',this)">🥢 Miso</button>
-  <button id="btn-sakura" class="nav-btn" onclick="showPage('sakura',this)">🌸 Sakura Shoyu</button>
+  <button id="btn-sakura" class="nav-btn" onclick="showPage('sakura',this)">🌸 Sakura</button>
   <button id="btn-noodles" class="nav-btn" onclick="showPage('noodles',this)">🍜 Makaron</button>
   <button id="btn-kimchi" class="nav-btn" onclick="showPage('kimchi',this)">🌿 Kimchi</button>
   <button id="btn-wings" class="nav-btn" onclick="showPage('wings',this)">🍗 Skrzydełka</button>
   <button id="btn-ponzu" class="nav-btn" onclick="showPage('ponzu',this)">🍋 Yuzu Ponzu</button>
-  <button id="btn-catering" class="nav-btn" onclick="showPage('catering',this)">🍣 Catering Sushi</button>
+  <button id="btn-catering" class="nav-btn" onclick="showPage('catering',this)">🍣 Catering</button>
   <button id="btn-recipes" class="nav-btn" onclick="showPage('recipes',this)">📚 Przepisy</button>
 </nav>
 
 <main>
-  <!-- START -->
-  <section id="home" class="page active">
-    <h1>Ramen Lab & Sushi Catering</h1>
-    <p class="intro">Autorskie laboratorium smaku: precyzyjne kalkulatory tare, rzemieślnicze przepisy na domowy makaron ramen, chrupiące skrzydełka a'la KFC oraz profesjonalny serwis sushi i live-cooking w Łodzi.</p>
-    
-    <div class="tags-cloud">
-      <span>#ramen</span> <span>#tare</span> <span>#makaronramen</span> <span>#shio</span> <span>#shoyu</span> <span>#miso</span> <span>#skrzydełkaKFC</span> <span>#karaage</span> <span>#sushi</span> <span>#omakase</span> <span>#catering</span> <span>#livecooking</span> <span>#kuchniajapońska</span> <span>#łódź</span>
+
+<!-- START -->
+<section id="home" class="page active">
+  <h1>Ramen Lab <span style="color:var(--accent)">2.0</span></h1>
+  <p class="intro">
+    Autorskie laboratorium smaku. Kalkulatory tare, receptury ramen,
+    fermentacje, makaron i kuchnia japońska — wszystko w jednym miejscu.
+  </p>
+
+  <div class="tags-cloud">
+    <span>#ramen</span><span>#tare</span><span>#shio</span>
+    <span>#shoyu</span><span>#miso</span><span>#noodles</span>
+    <span>#fermentation</span><span>#japanesecuisine</span>
+    <span>#slurpnoodleswithme</span>
+  </div>
+
+  <div class="grid">
+    <div class="card" onclick="showPage('shio')">
+      <div class="card-icon">🧂</div>
+      <h3>Shio Calculator</h3>
+      <p>Oblicz ilość tare na podstawie zasolenia wywaru, tare i docelowego poziomu soli w misce.</p>
     </div>
 
-    <div class="grid">
-      <div class="card" onclick="showPage('shio', document.getElementById('btn-shio'))">
-        <div class="card-icon">🧂</div>
-        <h3>Shio Calculator</h3>
-        <p>Oblicz ilość tare potrzebną do osiągnięcia określonego poziomu soli w misce ramenu.</p>
+    <div class="card" onclick="showPage('orenji')">
+      <div class="card-icon">🍊</div>
+      <h3>Shio Orenji</h3>
+      <p>Pomarańczowa kompozycja shio na bazie katsoubushi dashi.</p>
+    </div>
+
+    <div class="card" onclick="showPage('yuzu')">
+      <div class="card-icon">🍋</div>
+      <h3>Yuzu Kosho</h3>
+      <p>Cytrusowa tare z yuzu kosho, tsuyu i sake.</p>
+    </div>
+
+    <div class="card" onclick="showPage('shoyu')">
+      <div class="card-icon">🍶</div>
+      <h3>Golden Shoyu Aojiso</h3>
+      <p>Shiro Tamari, Yamasa Koikuchi, Choya, ume su, niboshi i Kousyo Aojiso.</p>
+    </div>
+
+    <div class="card" onclick="showPage('fuyu')">
+      <div class="card-icon">🍁</div>
+      <h3>Fuyu Spice Shōyu</h3>
+      <p>Zimowa tare z shōyu, herbatą, pomarańczą i przyprawami korzennymi.</p>
+    </div>
+
+    <div class="card" onclick="showPage('miso')">
+      <div class="card-icon">🥢</div>
+      <h3>Saikyo Pear Miso</h3>
+      <p>Trzy rodzaje miso, pieczona gruszka i czarny czosnek.</p>
+    </div>
+
+    <div class="card" onclick="showPage('sakura')">
+      <div class="card-icon">🌸</div>
+      <h3>Sakura Shiro Shoyu</h3>
+      <p>Jasna tare z sakura-sake, whisky Sakura i octem wiśniowym.</p>
+    </div>
+
+    <div class="card" onclick="showPage('noodles')">
+      <div class="card-icon">🍜</div>
+      <h3>Makaron Ramen</h3>
+      <p>Autorskie ciasto z Nissin Seifun Toka, Manitoby i Caputo Integrale.</p>
+    </div>
+
+    <div class="card" onclick="showPage('kimchi')">
+      <div class="card-icon">🌿</div>
+      <h3>Kimchi</h3>
+      <p>Fermentacja z czosnkiem niedźwiedzim, uszakiem bzowym i gochugaru.</p>
+    </div>
+
+    <div class="card" onclick="showPage('wings')">
+      <div class="card-icon">🍗</div>
+      <h3>Skrzydełka a'la KFC</h3>
+      <p>Marynata karaage, podwójne panierowanie i sos kimchi.</p>
+    </div>
+
+    <div class="card" onclick="showPage('ponzu')">
+      <div class="card-icon">🍋</div>
+      <h3>Yuzu Ponzu</h3>
+      <p>Restauracyjny sos cytrusowy z kombu, yuzu i shoyu.</p>
+    </div>
+
+    <div class="card" onclick="showPage('catering')">
+      <div class="card-icon">🍣</div>
+      <h3>Sushi Catering & Omakase</h3>
+      <p>Live-cooking, prywatne kolacje i obsługa wydarzeń.</p>
+    </div>
+
+    <div class="card" onclick="showPage('recipes')">
+      <div class="card-icon">📚</div>
+      <h3>Biblioteka przepisów</h3>
+      <p>Receptury, fermentacje i kuchenne eksperymenty.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SHIO -->
+<section id="shio" class="page">
+  <h1>🧂 Shio Tare Calculator</h1>
+  <p class="intro">Kalkulator zasolenia gotowej miski ramen. Wynik pokazuje wymaganą ilość tare.</p>
+
+  <div class="lab-card">
+    <div class="calculator">
+      <div class="field">
+        <label>Broth — ilość wywaru (ml)</label>
+        <input id="broth" type="text" inputmode="decimal" value="354">
       </div>
-      <div class="card" onclick="showPage('orenji', document.getElementById('btn-orenji'))">
-        <div class="card-icon">🍊</div>
-        <h3>Shio Orenji</h3>
-        <p>Tare Orange Shio 2.0 — przelicznik rzemieślniczej receptury.</p>
+      <div class="field">
+        <label>Broth salt — zasolenie wywaru (%)</label>
+        <input id="brothSalt" type="text" inputmode="decimal" value="0">
       </div>
-      <div class="card" onclick="showPage('yuzu', document.getElementById('btn-yuzu'))">
-        <div class="card-icon">🍋</div>
-        <h3>Yuzu Kosho</h3>
-        <p>Yuzu Kosho Tare — pełna receptura z możliwością skalowania.</p>
+      <div class="field">
+        <label>Tare salt — zasolenie tare (%)</label>
+        <input id="tareSalt" type="text" inputmode="decimal" value="15,75">
       </div>
-      <div class="card" onclick="showPage('shoyu', document.getElementById('btn-shoyu'))">
-        <div class="card-icon">🍶</div>
-        <h3>Golden Shoyu Aojiso</h3>
-        <p>Shoyu Tare na Shiro Tamari, Yamasa Koikuchi, Choya, Sake, Ume su, Muscovado i Kousyo Aojiso.</p>
+      <div class="field">
+        <label>Desired final bowl salt (%)</label>
+        <input id="finalSalt" type="text" inputmode="decimal" value="1,60">
       </div>
-      <div class="card" onclick="showPage('fuyu', document.getElementById('btn-fuyu'))">
-        <div class="card-icon">🍁</div>
-        <h3>Fuyu Spice Shōyu Tare</h3>
-        <p>Zimowa, korzenna shōyu tare na Tokujō i Koikuchi shōyu, sake, czarnym occie, herbacie zimowej i pomarańczy.</p>
-      </div>
-      <div class="card" onclick="showPage('miso', document.getElementById('btn-miso'))">
-        <div class="card-icon">🥢</div>
-        <h3>Miso</h3>
-        <p>Saikyo Pear & Black Garlic Miso Tare.</p>
-      </div>
-      <div class="card" onclick="showPage('sakura', document.getElementById('btn-sakura'))">
-        <div class="card-icon">🌸</div>
-        <h3>Sakura Shoyu</h3>
-        <p>Delikatna, jasna tare oparta na shiro shoyu z aromatem kwiatów sakury i whisky.</p>
-      </div>
-      <div class="card" onclick="showPage('noodles', document.getElementById('btn-noodles'))">
-        <div class="card-icon">🍜</div>
-        <h3>Makaron Ramen</h3>
-        <p>Autorskie ciasto na domowy makaron z mąk Nissin Seifun Toka No. 1, Manitoba i Integrale.</p>
-      </div>
-      <div class="card" onclick="showPage('kimchi', document.getElementById('btn-kimchi'))">
-        <div class="card-icon">🌿</div>
-        <h3>Kimchi z czosnkiem niedźwiedzim</h3>
-        <p>Autorska kiszonka z czosnkiem niedźwiedzim, uszakiem bzowym i gochugaru.</p>
-      </div>
-      <div class="card" onclick="showPage('wings', document.getElementById('btn-wings'))">
-        <div class="card-icon">🍗</div>
-        <h3>Skrzydełka a'la KFC</h3>
-        <p>Chrupiące skrzydełka w marynacie do karaage i sosie kimchi.</p>
-      </div>
-      <div class="card" onclick="showPage('ponzu', document.getElementById('btn-ponzu'))">
-        <div class="card-icon">🍋</div>
-        <h3>Sos Yuzu Ponzu</h3>
-        <p>Aromatyczny, cytrusowy sos ponzu o głębokim profilu umami (wersja restauracyjna).</p>
-      </div>
-      <div class="card" onclick="showPage('catering', document.getElementById('btn-catering'))">
-        <div class="card-icon">🍣</div>
-        <h3>Catering Sushi & Omakase</h3>
-        <p>Profesjonalna obsługa sushi, live-cooking i prywatne kolacje na Twoim wydarzeniu w Łodzi.</p>
-      </div>
-      <div class="card" onclick="showPage('recipes', document.getElementById('btn-recipes'))">
-        <div class="card-icon">📚</div>
-        <h3>Przepisy</h3>
-        <p>Kompletne receptury na ramen, tare, oleje, skrzydełka i autorskie fermentacje.</p>
+      <div class="full">
+        <button class="calculate" onclick="calculateShio()">OBLICZ ILOŚĆ TARE</button>
       </div>
     </div>
-  </section>
 
-  <!-- SHIO -->
-  <section id="shio" class="page">
-    <h1>🧂 Shio Tare Calculator</h1>
-    <p class="intro">Oblicz ilość tare potrzebną do osiągnięcia wybranego poziomu soli w gotowej misce ramen.</p>
-    <div class="lab-card">
-      <div class="calculator">
-        <div class="field"><label>Broth — ml</label><input id="broth" type="text" value="354"></div>
-        <div class="field"><label>Broth salt — %</label><input id="brothSalt" type="text" value="0"></div>
-        <div class="field"><label>Tare salt — %</label><input id="tareSalt" type="text" value="15,75"></div>
-        <div class="field"><label>Desired final bowl salt — %</label><input id="finalSalt" type="text" value="1,60"></div>
-        <div class="full"><button class="calculate" onclick="calculateShio()">CALCULATE TARE</button></div>
-      </div>
-      <div class="result">
-        <div class="result-label">Required tare</div>
-        <div id="shioResult" class="result-value">0 g</div>
-      </div>
+    <div class="result">
+      <div class="result-label">Wymagana ilość tare</div>
+      <div id="shioResult" class="result-value">—</div>
+      <div id="shioExplanation" class="intro"></div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- ORENJI -->
-  <section id="orenji" class="page">
-    <h1>🍊 Shio Orenji</h1>
-    <p class="intro">Tare Orange Shio 2.0 — przelicznik oparty na ilości Katsoubushi dashi (baza: 2800 ml; cukry można dawać różne).</p>
-    <div class="lab-card">
-      <h2>Skalowanie receptury</h2>
-      <div class="scale-box">
-        <div class="field"><label>Ilość dashi — ml</label><input id="orenjiDashi" type="text" value="2800"></div>
-        <button class="calculate" onclick="calculateOrenji()">PRZELICZ</button>
+<!-- ORENJI -->
+<section id="orenji" class="page">
+  <h1>🍊 Shio Orenji</h1>
+  <p class="intro">Tare Orange Shio 2.0 — skalowanie według ilości katsoubushi dashi.</p>
+  <div class="lab-card">
+    <h2>Skalowanie receptury</h2>
+    <div class="scale-box">
+      <div class="field">
+        <label>Ilość dashi — ml</label>
+        <input id="orenjiDashi" type="text" inputmode="decimal" value="2800">
       </div>
-      <div id="orenjiTable"></div>
+      <button class="calculate" onclick="calculateOrenji()">PRZELICZ</button>
     </div>
-  </section>
+    <div id="orenjiTable"></div>
+  </div>
+</section>
 
-  <!-- YUZU -->
-  <section id="yuzu" class="page">
-    <h1>🍋 Yuzu Kosho Tare</h1>
-    <p class="intro">Tare Yuzu Kosho — skalowanie według ilości Tsuyu.</p>
-    <div class="lab-card">
-      <h2>Skalowanie receptury</h2>
-      <div class="scale-box">
-        <div class="field"><label>Tsuyu — g</label><input id="yuzuTsuyu" type="text" value="508"></div>
-        <button class="calculate" onclick="calculateYuzu()">PRZELICZ</button>
+<!-- YUZU -->
+<section id="yuzu" class="page">
+  <h1>🍋 Yuzu Kosho Tare</h1>
+  <p class="intro">Autorska tare na bazie tsuyu, soku cytrynowego i yuzu kosho.</p>
+  <div class="lab-card">
+    <h2>Skalowanie receptury</h2>
+    <div class="scale-box">
+      <div class="field">
+        <label>Tsuyu — g</label>
+        <input id="yuzuTsuyu" type="text" inputmode="decimal" value="508">
       </div>
-      <div id="yuzuTable"></div>
+      <button class="calculate" onclick="calculateYuzu()">PRZELICZ</button>
     </div>
-  </section>
+    <div id="yuzuTable"></div>
+  </div>
+</section>
 
-  <!-- SHOYU -->
-  <section id="shoyu" class="page">
-    <h1>🍶 Golden Shoyu Aojiso</h1>
-    <p class="intro">Golden Shoyu Tare z Shiro Tamari, Yamasa Koikuchi, Kousyo Aojiso, Ume su, Choya, Sake, Muscovado, MSG, Niboshi Dashi 10% i solą pomarańczową.</p>
-    <div class="lab-card">
-      <h2>Skalowanie receptury</h2>
-      <div class="scale-box">
-        <div class="field"><label>Shiro Tamari — g</label><input id="shoyuTamari" type="text" value="1470"></div>
-        <button class="calculate" onclick="calculateShoyu()">PRZELICZ</button>
+<!-- SHOYU -->
+<section id="shoyu" class="page">
+  <h1>🍶 Golden Shoyu Aojiso</h1>
+  <p class="intro">Shiro Tamari, Yamasa Koikuchi, Kousyo Aojiso, Ume su, Choya, sake, muscovado, MSG, niboshi dashi 10% i sól pomarańczowa.</p>
+  <div class="lab-card">
+    <h2>Skalowanie receptury</h2>
+    <div class="scale-box">
+      <div class="field">
+        <label>Shiro Tamari — g</label>
+        <input id="shoyuTamari" type="text" inputmode="decimal" value="1470">
       </div>
-      <div id="shoyuTable"></div>
-      <div class="highlight" id="shoyuBowlParams"></div>
+      <button class="calculate" onclick="calculateShoyu()">PRZELICZ</button>
     </div>
-  </section>
+    <div id="shoyuTable"></div>
+    <div class="highlight" id="shoyuBowlParams"></div>
+  </div>
+</section>
 
-  <!-- FUYU SPICE SHOYU -->
-  <section id="fuyu" class="page">
-    <h1>🍁 Fuyu Spice Shōyu Tare</h1>
-    <p class="intro">Zimowa, korzenna shōyu tare na bazie Tokujō i Koikuchi shōyu, sake, czarnego octu, herbaty zimowej, pomarańczy, anyżu oraz cynamonu.</p>
-    <div class="lab-card">
-      <h2>Skalowanie receptury</h2>
-      <div class="scale-box">
-        <div class="field"><label>Tokujō shōyu — ml</label><input id="fuyuTokujo" type="text" value="2846"></div>
-        <button class="calculate" onclick="calculateFuyu()">PRZELICZ</button>
+<!-- FUYU -->
+<section id="fuyu" class="page">
+  <h1>🍁 Fuyu Spice Shōyu Tare</h1>
+  <p class="intro">Zimowa, korzenna shōyu tare na bazie Tokujō i Koikuchi shōyu, sake, czarnego octu, herbaty zimowej, pomarańczy, anyżu i cynamonu.</p>
+  <div class="lab-card">
+    <h2>Skalowanie receptury</h2>
+    <div class="scale-box">
+      <div class="field">
+        <label>Tokujō shōyu — ml</label>
+        <input id="fuyuTokujo" type="text" inputmode="decimal" value="2846">
       </div>
-      <div id="fuyuTable"></div>
+      <button class="calculate" onclick="calculateFuyu()">PRZELICZ</button>
     </div>
-  </section>
+    <div id="fuyuTable"></div>
+  </div>
+</section>
 
-  <!-- MISO -->
-  <section id="miso" class="page">
-    <h1>🥢 Saikyo Pear & Black Garlic Miso</h1>
-    <p class="intro">Miso Tare z trzema rodzajami miso, pieczoną gruszką, czarnym czosnkiem i przyprawami.</p>
-    <div class="lab-card">
-      <h2>Skalowanie receptury</h2>
-      <div class="scale-box">
-        <div class="field"><label>Shiro Miso — g</label><input id="misoShiro" type="text" value="220"></div>
-        <button class="calculate" onclick="calculateMiso()">PRZELICZ</button>
+<!-- MISO -->
+<section id="miso" class="page">
+  <h1>🥢 Saikyo Pear & Black Garlic Miso</h1>
+  <p class="intro">Miso tare z trzema rodzajami miso, pieczoną gruszką, czarnym czosnkiem i przyprawami.</p>
+  <div class="lab-card">
+    <h2>Skalowanie receptury</h2>
+    <div class="scale-box">
+      <div class="field">
+        <label>Shiro Miso — g</label>
+        <input id="misoShiro" type="text" inputmode="decimal" value="220">
       </div>
-      <div id="misoTable"></div>
+      <button class="calculate" onclick="calculateMiso()">PRZELICZ</button>
     </div>
-  </section>
-  <!-- SAKURA -->
-  <section id="sakura" class="page">
-    <h1>🌸 Sakura Shoyu</h1>
-    <p class="intro">Delikatna, jasna tare oparta na shiro shoyu z aromatem kwiatów sakury, sake i whisky.</p>
-    <div class="lab-card">
-      <h2>Skalowanie receptury</h2>
-      <div class="scale-box">
-        <div class="field"><label>Shiro Shoyu — g</label><input id="sakuraTamari" type="text" value="978.7"></div>
-        <button class="calculate" onclick="calculateSakura()">PRZELICZ</button>
-      </div>
-      <div id="sakuraTable"></div>
+    <div id="misoTable"></div>
+  </div>
+</section>
+
+<!-- SAKURA -->
+<section id="sakura" class="page">
+  <h1>🌸 Sakura Shiro Shoyu</h1>
+  <p class="intro">Jasna, kwiatowo-wiśniowa tare na bazie białego sosu pszenicznego, sakura-sake, whisky Sakura i octu wiśniowego.</p>
+
+  <div class="lab-card">
+    <div class="highlight">
+      <div class="highlight-title">Parametry technologiczne receptury</div>
+      Shiro Shoyu: <strong>17% zasolenia</strong><br>
+      Łączna dodana sól: <strong>79 g</strong><br>
+      Zasolenie gotowej tare: <strong>13,31%</strong><br>
+      Masa wsadu bazowego: <strong>2035,6 g</strong>
     </div>
-  </section>
 
-  <!-- NOODLES -->
-  <section id="noodles" class="page">
-    <h1>🍜 Makaron Ramen</h1>
-    <p class="intro">Autorska kompozycja ciasta na domowy makaron ramen z mąką Nissin Seifun Toka, Manitobą i pełnoziarnistą Caputo Integrale (hydratacja 37,5%, kansui 1,0%).</p>
-    <div class="lab-card">
-      <h2>Skalowanie receptury</h2>
-      <div class="scale-box">
-        <div class="field"><label>Nissin Seifun Toka No. 1 — g</label><input id="nissinFlour" type="text" value="475"></div>
-        <button class="calculate" onclick="calculateNoodles()">PRZELICZ</button>
+    <h2 style="margin-top:25px;">Skalowanie receptury</h2>
+    <div class="scale-box">
+      <div class="field">
+        <label>Biały sos pszeniczny — g</label>
+        <input id="sakuraTamari" type="text" inputmode="decimal" value="1128.7">
       </div>
-      <div id="noodlesTable"></div>
+      <button class="calculate" onclick="calculateSakura()">PRZELICZ</button>
     </div>
-  </section>
+    <div id="sakuraTable"></div>
 
-  <!-- KIMCHI -->
-  <section id="kimchi" class="page">
-    <h1>🌿 Kimchi ze świeżym czosnkiem niedźwiedzim</h1>
-    <p class="intro">Autorska kiszonka z czosnkiem niedźwiedzim, uszakiem bzowym i gochugaru. Zjawiskowo czosnkowa, z głębokim, lekko słodkawym finiszem.</p>
-    <div class="lab-card">
-      <h2>Składniki</h2>
-      <ul style="color: #ccc; line-height: 1.8; padding-left: 20px;">
-        <li>½ torby lnianej liści czosnku niedźwiedziego 😊</li>
-        <li>2 szklanki owocników uszaka bzowego</li>
-        <li>2 marchewki</li>
-        <li>1 główka czosnku</li>
-        <li>5 cm kłącza imbiru</li>
-        <li>5 łyżek papryki gochugaru</li>
-        <li>2 łyżki mąki ryżowej</li>
-        <li>3 łyżki sosu sojowego</li>
-        <li>Sól</li>
-      </ul>
+    <div class="highlight" id="sakuraBowlParams"></div>
+  </div>
+</section>
 
-      <h2 style="margin-top: 25px;">Wykonanie</h2>
-      <p style="color: #ccc; line-height: 1.6;">
-        Liście czosnku niedźwiedziego myjemy, kroimy na centymetrowe paski i moczymy ok. 3 godzin w wodnym roztworze soli (5 łyżek soli na litr wody). Przecedzamy. Owocniki uszaka myjemy i kroimy na małe kawałki. Marchewki obieramy i kroimy w zapałki. W rondelku rozprowadzamy 2 łyżki mąki ryżowej w szklance wody i gotujemy 2-3 minuty ciągle mieszając. Po czym całość studzimy, dodajemy pokrojone w plasterki obrane kłącze imbiru, przeciśnięte przez praskę ząbki czosnku, paprykę gochugaru i sos sojowy. Mieszamy do momentu uzyskania jednolitego kleiku. Wszystkie składniki łączymy ze sobą dokładnie wyrabiając kimchi w dłoniach (najlepiej użyć do tego rękawiczek). Fermentujemy w temperaturze pokojowej około 5 dni. Później w miarę potrzeb przenosimy nastaw do lodówki.
-      </p>
-
-      <div class="info" style="margin-top: 25px;">
-        <strong>Notatki z laboratóriów:</strong><br>
-        Uszaki bzowe w tej kiszonce wychodzą dużo smaczniejsze (według mnie 😉), niż te uzyskanie podczas tradycyjnej fermentacji w solance. No i całość kimchi jest zjawiskowo czosnkowa. Niby trudno się dziwić 😊, ale mimo wszystko można się zaskoczyć aromatem. Dodatkowo mój nastaw, koniec końców, pozostał z dużą dawką słodyczy. Jak na kiszonkę, oczywiście. 😉 Co tu dużo mówić / pisać. Jest to opcja, która zdecydowanie wskakuje na podium moich fermentacji. Do dzieła! 😊 Smacznego. 🍀🍴💚
+<!-- NOODLES -->
+<section id="noodles" class="page">
+  <h1>🍜 Makaron Ramen</h1>
+  <p class="intro">Autorska kompozycja ciasta z mąką Nissin Seifun Toka No. 1, Manitobą i pełnoziarnistą Caputo Integrale. Hydratacja 37,5%, kansui 1,0%.</p>
+  <div class="lab-card">
+    <h2>Skalowanie receptury</h2>
+    <div class="scale-box">
+      <div class="field">
+        <label>Nissin Seifun Toka No. 1 — g</label>
+        <input id="nissinFlour" type="text" inputmode="decimal" value="475">
       </div>
+      <button class="calculate" onclick="calculateNoodles()">PRZELICZ</button>
     </div>
-  </section>
+    <div id="noodlesTable"></div>
+  </div>
+</section>
 
-  <!-- WINGS -->
-  <section id="wings" class="page">
-    <h1>🍗 Skrzydełka a'la KFC</h1>
-    <p class="intro">Chrupiące skrzydełka w japońskiej marynacie karaage z sosem kimchi. Idealnie soczyste w środku, z ultra-chrupiącą panierką.</p>
-    
-    <div class="lab-card">
-      <h2>Kalkulator Marynaty do Karaage</h2>
-      <p class="intro">Zmienną bazową jest ilość sosu sojowego (baza: 300 ml sosu sojowego).</p>
-      <div class="scale-box">
-        <div class="field"><label>Sos sojowy — ml</label><input id="soySauceWings" type="text" value="300"></div>
-        <button class="calculate" onclick="calculateWingsMarinade()">PRZELICZ MARYNATĘ</button>
-      </div>
-      <div id="wingsMarinadeTable"></div>
+<!-- KIMCHI -->
+<section id="kimchi" class="page">
+  <h1>🌿 Kimchi z czosnkiem niedźwiedzim</h1>
+  <p class="intro">Autorska kiszonka z czosnkiem niedźwiedzim, uszakiem bzowym i gochugaru.</p>
 
-      <h2 style="margin-top: 30px;">Składniki bazowe na potrawę</h2>
-      <ul style="color: #ccc; line-height: 1.8; padding-left: 20px;">
-        <li><strong>1 kg</strong> skrzydełek drobiowych</li>
-        <li><strong>400 ml</strong> marynaty do karaage</li>
-        <li><strong>500 ml</strong> sosu kimchi</li>
-        <li><strong>200 ml</strong> wody (temperatura płynna)</li>
-        <li><strong>Panierka:</strong> Mieszanka mąki pszennej oraz skrobi ziemniaczanej (proporcja 1:1)</li>
-      </ul>
+  <div class="lab-card">
+    <h2>Składniki</h2>
+    <ul style="color:#c9ccc5;line-height:1.9;padding-left:22px;">
+      <li>½ torby lnianej liści czosnku niedźwiedziego</li>
+      <li>2 szklanki owocników uszaka bzowego</li>
+      <li>2 marchewki</li>
+      <li>1 główka czosnku</li>
+      <li>5 cm kłącza imbiru</li>
+      <li>5 łyżek papryki gochugaru</li>
+      <li>2 łyżki mąki ryżowej</li>
+      <li>3 łyżki sosu sojowego</li>
+      <li>Sól</li>
+    </ul>
 
-      <h2 style="margin-top: 25px;">Przygotowanie i krok po kroku</h2>
-      <p style="color: #ccc; line-height: 1.6;">
-        1. <strong>Podział skrzydełek:</strong> Każde skrzydełko dokładnie dzielimy na 3 części na stawach: część ramienną (drumette), część przedramienną (flat) oraz lotkę (którą można odrzucić lub zachować na wywar).<br>
-        2. <strong>Maceracja:</strong> Pokrojone skrzydełka przekładamy do naczynia i zalewamy wcześniej przygotowaną marynatą karaage. Wstawiamy do lodówki na minimum 4–6 godzin (najlepiej na całą noc).<br>
-        3. <strong>Przygotowanie panierki i kąpieli:</strong> W osobnej misce przygotowujemy suchą panierkę (mąka pszenna połączona ze skrobią ziemniaczaną w proporcji 1:1). W drugiej misce łączymy sos kimchi z wodą.<br>
-        4. <strong>Podwójne panierowanie (Secret KFC Method):</strong> Skrzydełka wyjmujemy z marynaty, obtaczamy dokładnie w suchej mące, następnie na sekundę zanurzamy w mieszance sosu kimchi z wodą i ponownie dokładnie obtaczamy w mące, lekko dociskając.<br>
-        5. <strong>Smażenie:</strong> Smażymy na głębokim oleju nagrzanym do temperatury 165–170°C przez około 8–10 minut, aż panierka stanie się złocista i niezwykle chrupiąca.
-      </p>
+    <h2 style="margin-top:25px;">Wykonanie</h2>
+    <p style="color:#c9ccc5;line-height:1.8;">
+      Liście czosnku niedźwiedziego myjemy, kroimy na centymetrowe paski i moczymy około 3 godzin w wodnym roztworze soli (5 łyżek soli na litr wody). Przecedzamy. Owocniki uszaka myjemy i kroimy na małe kawałki. Marchewki obieramy i kroimy w zapałki. W rondelku rozprowadzamy 2 łyżki mąki ryżowej w szklance wody i gotujemy 2–3 minuty, ciągle mieszając. Studzimy, dodajemy imbir, czosnek, gochugaru i sos sojowy. Mieszamy do uzyskania jednolitego kleiku. Łączymy z pozostałymi składnikami. Fermentujemy w temperaturze pokojowej około 5 dni, a następnie przechowujemy w lodówce.
+    </p>
+
+    <div class="info">
+      <strong>Notatki z laboratorium:</strong><br>
+      Uszaki bzowe w tej kiszonce wychodzą dużo smaczniejsze niż te uzyskane podczas tradycyjnej fermentacji w solance. Całość jest zjawiskowo czosnkowa, z wyraźną, lekko słodkawą nutą. To jedna z moich ulubionych fermentacji. Smacznego!
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- YUZU PONZU RECIPE PAGE -->
-  <section id="ponzu" class="page">
-    <button class="back-btn" onclick="showPage('recipes')">← Powrót do przepisów</button>
-    <h2>🍋 Sos Yuzu Ponzu — Wersja Restauracyjna (1 Litr)</h2>
-    <p class="intro">Aromatyczny, zbalansowany sos ponzu o głębokim profilu umami i cytrusowej świeżości yuzu. Idealny do sashimi, gyōzy, tataki oraz jako baza do dressingów i tare.</p>
+<!-- WINGS -->
+<section id="wings" class="page">
+  <h1>🍗 Skrzydełka a'la KFC</h1>
+  <p class="intro">Chrupiące skrzydełka w japońskiej marynacie karaage z sosem kimchi.</p>
 
-    <div class="lab-card">
-      <h2>Skalowanie receptury</h2>
-      <div class="scale-box">
-        <div class="field"><label>Syrop z yuzu — ml</label><input id="ponzuSyrup" type="text" value="50"></div>
-        <button class="calculate" onclick="calculatePonzu()">PRZELICZ</button>
+  <div class="lab-card">
+    <h2>Kalkulator marynaty do karaage</h2>
+    <p class="intro">Zmienną bazową jest ilość sosu sojowego. Receptura bazowa: 300 ml.</p>
+    <div class="scale-box">
+      <div class="field">
+        <label>Sos sojowy — ml</label>
+        <input id="soySauceWings" type="text" inputmode="decimal" value="300">
       </div>
-      <div id="ponzuTable"></div>
-
-      <h3 style="margin-top: 30px;">Sposób przygotowania</h3>
-      <ol style="color: #ccc; line-height: 1.8; padding-left: 20px;">
-        <li><strong>Łączenie bazy:</strong> Do garnka wlej wszystkie składniki płynne: syrop yuzu, koncentrat yuzu, sos sojowy, mirin oraz ocet ponzu.</li>
-        <li><strong>Dodanie umami i słodyczy:</strong> Włóż do garnka kawałki kombu oraz dodaj cukier muscovado i cukier trzcinowy. Całość wymieszaj.</li>
-        <li><strong>Maceracja na ciepło:</strong> Podgrzewaj na bardzo małym ogniu przez kilka minut. <em>Nie doprowadzaj do wrzenia!</em> Zbyt wysoka temperatura uwalnia z kombu gorzkie nuty.</li>
-        <li><strong>Ekstrakcja smaku:</strong> Zdejmij garnek z ognia i odstaw do ostygnięcia na 30–60 minut.</li>
-        <li><strong>Filtrowanie:</strong> Wyjmij kombu, a sos przecedź przez gęste sitko lub gazę do wyparzonej butelki.</li>
-        <li><strong>Dojrzewanie:</strong> Przechowuj w lodówce. Pełny profil smakowy osiąga po 24 godzinach.</li>
-      </ol>
+      <button class="calculate" onclick="calculateWingsMarinade()">PRZELICZ MARYNATĘ</button>
     </div>
-  </section>
+    <div id="wingsMarinadeTable"></div>
 
-  <!-- CATERING -->
-  <section id="catering" class="page">
-    <h1>🍣 Catering Sushi & Omakase Łódź</h1>
-    <p class="intro">Szukasz wyjątkowej oprawy kulinarnej na swoje wydarzenie? Oferuję kompleksową obsługę cateringową w zakresie kuchni japońskiej na terenie Łodzi i województwa łódzkiego.</p>
-    
-    <div class="lab-card">
-      <h2>Zakres Usług</h2>
-      <ul style="color: #ccc; line-height: 1.8; padding-left: 20px;">
-        <li><strong>Prywatne Kolacje Omakase:</strong> Ekskluzywny serwis na żywo (live-cooking) w Twoim domu.</li>
-        <li><strong>Zestawy Cateringowe & Zestawy Eventowe:</strong> Świeżo przygotowane rolki nigiri, futomaki, uramaki oraz sashimi z certyfikowanych ryb najwyższej jakości.</li>
-        <li><strong>Pop-up Ramen & Live Cooking:</strong> Stacja gotowania świeżego ramenu na wydarzeniach firmowych i prywatnych.</li>
-      </ul>
+    <h2 style="margin-top:30px;">Składniki bazowe na potrawę</h2>
+    <ul style="color:#c9ccc5;line-height:1.9;padding-left:22px;">
+      <li><strong>1 kg</strong> skrzydełek drobiowych</li>
+      <li><strong>400 ml</strong> marynaty do karaage</li>
+      <li><strong>500 ml</strong> sosu kimchi</li>
+      <li><strong>200 ml</strong> wody</li>
+      <li><strong>Panierka:</strong> mąka pszenna i skrobia ziemniaczana w proporcji 1:1</li>
+    </ul>
 
-      <div class="highlight">
-        <div class="highlight-title">Kontakt i rezerwacje</div>
-        <strong>Rezerwacje i zapytania:</strong><br>
-        Aby omówić termin, menu oraz szczegóły Twojego wydarzenia, skontaktuj się ze mną bezpośrednio:<br>
-        ✉️ E-mail: <strong>marcin.bogdan91@gmail.com</strong><br>
-        📍 Obszar: Łódź, województwo łódzkie oraz cała Polska (po wcześniejszym ustaleniu).
+    <h2 style="margin-top:25px;">Przygotowanie</h2>
+    <p style="color:#c9ccc5;line-height:1.8;">
+      1. Podziel skrzydełka na części w stawach.<br>
+      2. Zalej marynatą karaage i wstaw do lodówki na minimum 4–6 godzin, najlepiej na noc.<br>
+      3. Przygotuj suchą panierkę z mąki i skrobi w proporcji 1:1. W drugiej misce połącz sos kimchi z wodą.<br>
+      4. Obtocz skrzydełka w panierce, zanurz na chwilę w płynie i ponownie obtocz w suchej mieszance.<br>
+      5. Smaż w głębokim oleju w temperaturze 165–170°C, do pełnego wysmażenia i uzyskania chrupiącej panierki.
+    </p>
+  </div>
+</section>
+
+<!-- YUZU PONZU -->
+<section id="ponzu" class="page">
+  <button class="back-btn" onclick="showPage('recipes')">← Powrót do przepisów</button>
+  <h1>🍋 Sos Yuzu Ponzu</h1>
+  <p class="intro">Restauracyjna wersja sosu ponzu — cytrusy, shoyu, kombu i głębokie umami.</p>
+
+  <div class="lab-card">
+    <h2>Skalowanie receptury</h2>
+    <div class="scale-box">
+      <div class="field">
+        <label>Syrop z yuzu — ml</label>
+        <input id="ponzuSyrup" type="text" inputmode="decimal" value="50">
       </div>
+      <button class="calculate" onclick="calculatePonzu()">PRZELICZ</button>
     </div>
-  </section>
+    <div id="ponzuTable"></div>
 
-  <!-- RECIPES -->
-  <section id="recipes" class="page">
-    <h1>📚 Przepisy</h1>
-    <p class="intro">Receptury i eksperymenty z Ramen Lab</p>
-    <div class="grid">
-      <div class="card" onclick="showPage('noodles', document.getElementById('btn-noodles'))">
-        <div class="card-icon">🍜</div>
-        <h3>Makaron Ramen</h3>
-        <p>Autorskie ciasto na domowy makaron z mąk Nissin Seifun Toka No. 1, Manitoba i Integrale.</p>
-      </div>
-      <div class="card" onclick="showPage('kimchi', document.getElementById('btn-kimchi'))">
-        <div class="card-icon">🌿</div>
-        <h3>Kimchi z czosnkiem niedźwiedzim</h3>
-        <p>Autorska kiszonka z czosnkiem niedźwiedzim, uszakiem bzowym i gochugaru.</p>
-      </div>
-      <div class="card" onclick="showPage('wings', document.getElementById('btn-wings'))">
-        <div class="card-icon">🍗</div>
-        <h3>Skrzydełka a'la KFC</h3>
-        <p>Chrupiące skrzydełka w marynacie do karaage i sosie kimchi.</p>
-      </div>
-      <div class="card" onclick="showPage('ponzu', document.getElementById('btn-ponzu'))">
-        <div class="card-icon">🍋</div>
-        <h3>Sos Yuzu Ponzu</h3>
-        <p>Aromatyczny, cytrusowy sos ponzu o głębokim profilu umami (wersja restauracyjna).</p>
-      </div>
+    <h3 style="margin-top:30px;">Sposób przygotowania</h3>
+    <ol style="color:#c9ccc5;line-height:1.9;padding-left:22px;">
+      <li>Połącz syrop yuzu, koncentrat yuzu, sos sojowy, mirin i ocet ponzu.</li>
+      <li>Dodaj kombu oraz cukier muscovado i trzcinowy.</li>
+      <li>Podgrzewaj na małym ogniu. Nie doprowadzaj do wrzenia.</li>
+      <li>Zdejmij z ognia i pozostaw do ostygnięcia na 30–60 minut.</li>
+      <li>Wyjmij kombu i przecedź sos.</li>
+      <li>Przechowuj w lodówce. Pełny profil smakowy rozwija się po 24 godzinach.</li>
+    </ol>
+  </div>
+</section>
+
+<!-- CATERING -->
+<section id="catering" class="page">
+  <h1>🍣 Catering Sushi & Omakase Łódź</h1>
+  <p class="intro">Kompleksowa obsługa cateringowa w zakresie kuchni japońskiej na terenie Łodzi i województwa łódzkiego.</p>
+
+  <div class="lab-card">
+    <h2>Zakres usług</h2>
+    <ul style="color:#c9ccc5;line-height:1.9;padding-left:22px;">
+      <li><strong>Prywatne kolacje Omakase:</strong> ekskluzywny serwis na żywo w Twoim domu.</li>
+      <li><strong>Zestawy cateringowe i eventowe:</strong> nigiri, futomaki, uramaki oraz sashimi.</li>
+      <li><strong>Pop-up Ramen & Live Cooking:</strong> stacja gotowania świeżego ramenu na wydarzeniach firmowych i prywatnych.</li>
+    </ul>
+
+    <div class="highlight">
+      <div class="highlight-title">Kontakt i rezerwacje</div>
+      <strong>E-mail:</strong> marcin.bogdan91@gmail.com<br>
+      <strong>Obszar:</strong> Łódź, województwo łódzkie oraz cała Polska po wcześniejszym ustaleniu.
     </div>
-  </section>
+  </div>
+</section>
+
+<!-- RECIPES -->
+<section id="recipes" class="page">
+  <h1>📚 Biblioteka przepisów</h1>
+  <p class="intro">Receptury, fermentacje i eksperymenty z Ramen Lab.</p>
+  <div class="grid">
+    <div class="card" onclick="showPage('noodles')">
+      <div class="card-icon">🍜</div>
+      <h3>Makaron Ramen</h3>
+      <p>Autorskie ciasto na makaron ramen.</p>
+    </div>
+    <div class="card" onclick="showPage('kimchi')">
+      <div class="card-icon">🌿</div>
+      <h3>Kimchi</h3>
+      <p>Fermentacja z czosnkiem niedźwiedzim.</p>
+    </div>
+    <div class="card" onclick="showPage('wings')">
+      <div class="card-icon">🍗</div>
+      <h3>Skrzydełka a'la KFC</h3>
+      <p>Karaage, panierka i sos kimchi.</p>
+    </div>
+    <div class="card" onclick="showPage('ponzu')">
+      <div class="card-icon">🍋</div>
+      <h3>Yuzu Ponzu</h3>
+      <p>Cytrusowy sos restauracyjny.</p>
+    </div>
+  </div>
+</section>
+
 </main>
+
 <footer>
-  SLURP NOODLES WITH ME — RAMEN LAB & SUSHI CATERING ŁÓDŹ
+  SLURP NOODLES WITH ME — RAMEN LAB
+  <br><br>
+  © 2026 Marcin Bogdan · RECIPE DEVELOPMENT & KITCHEN SCIENCE
 </footer>
 
 <script>
+
+// ==========================================
+// RAMEN LAB 2.0 — CORE ENGINE
+// ==========================================
+
 function showPage(pageId, btn){
-  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-  const target = document.getElementById(pageId);
+  document.querySelectorAll('.page').forEach(page=>{
+    page.classList.remove('active');
+  });
+
+  const target=document.getElementById(pageId);
   if(target) target.classList.add('active');
 
-  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(button=>{
+    button.classList.remove('active');
+  });
+
   if(btn){
     btn.classList.add('active');
-  } else {
-    const matchingBtn = document.getElementById('btn-' + pageId);
+  }else{
+    const matchingBtn=document.getElementById('btn-'+pageId);
     if(matchingBtn) matchingBtn.classList.add('active');
   }
-  window.scrollTo({top:0, behavior:'smooth'});
+
+  window.scrollTo({top:0,behavior:'smooth'});
 }
 
 function parseVal(id){
-  const el = document.getElementById(id);
-  if(!el) return 0;
-  return parseFloat(el.value.replace(',', '.')) || 0;
+  const element=document.getElementById(id);
+  if(!element) return 0;
+
+  const value=parseFloat(
+    String(element.value).replace(/\s/g,'').replace(',','.')
+  );
+
+  return Number.isFinite(value) ? value : 0;
 }
 
-function calculateShio(){
-  const B = parseVal('broth');
-  const Sb = parseVal('brothSalt') / 100;
-  const St = parseVal('tareSalt') / 100;
-  const Sf = parseVal('finalSalt') / 100;
-
-  if(St <= Sf){
-    document.getElementById('shioResult').innerText = "Błąd: Sól w tare musi być wyższa niż docelowa!";
-    return;
-  }
-  const T = (B * (Sf - Sb)) / (St - Sf);
-  document.getElementById('shioResult').innerText = T.toFixed(1) + " g";
+function formatNumber(value,digits=1){
+  return Number(value).toLocaleString('pl-PL',{
+    minimumFractionDigits:digits,
+    maximumFractionDigits:digits
+  });
 }
 
-function calculateOrenji(){
-  const dashi = parseVal('orenjiDashi');
+function renderTable(containerId,items){
+  const container=document.getElementById(containerId);
+  if(!container) return;
 
-  const items = [
-    { name: "Katsoubushi dashi", val: dashi * 1.000000, unit: "ml" },
-    { name: "Cukier", val: dashi * 0.085036, unit: "g" },
-    { name: "Ocet yuzu ponzu (żółty cytrusowy ocet)", val: dashi * 0.033298, unit: "ml" },
-    { name: "Shiro shoyu (sos pszeniczny)", val: dashi * 0.066331, unit: "ml" },
-    { name: "Sól pomarańczowa", val: dashi * 0.160520, unit: "g" },
-    { name: "MSG", val: dashi * 0.020032, unit: "g" }
-  ];
+  let totalGrams=0;
+  let totalMl=0;
+  let totalPieces=0;
 
-  renderTable('orenjiTable', items);
-}
+  let html=`
+    <div style="overflow-x:auto">
+    <table class="recipe-table">
+      <thead>
+        <tr>
+          <th>Składnik</th>
+          <th>Ilość</th>
+        </tr>
+      </thead>
+      <tbody>
+  `;
 
-function calculateYuzu(){
-  const baseTsuyu = 508;
-  const tsuyu = parseVal('yuzuTsuyu');
-  const ratio = tsuyu / baseTsuyu;
+  items.forEach(item=>{
+    if(!Number.isFinite(item.val)) return;
 
-  const items = [
-    { name: "Tsuyu", val: 508 * ratio, unit: "g" },
-    { name: "Sok z cytryny", val: 140 * ratio, unit: "g" },
-    { name: "Yuzu kosho", val: 70 * ratio, unit: "g" },
-    { name: "Sól", val: 90 * ratio, unit: "g" },
-    { name: "Cukier", val: 20 * ratio, unit: "g" },
-    { name: "Sake", val: 50 * ratio, unit: "g" }
-  ];
+    html+=`
+      <tr>
+        <td>${item.name}</td>
+        <td>${formatNumber(item.val,1)} ${item.unit}</td>
+      </tr>
+    `;
 
-  renderTable('yuzuTable', items);
-}
-
-function calculateShoyu(){
-  const baseTamari = 1470;
-  const tamari = parseVal('shoyuTamari');
-  const ratio = tamari / baseTamari;
-
-  const items = [
-    { name: "Shiro Tamari", val: 1470 * ratio, unit: "g" },
-    { name: "Yamasa Koikuchi Shoyu", val: 200 * ratio, unit: "g" },
-    { name: "Kousyo Aojiso", val: 200 * ratio, unit: "g" },
-    { name: "Ume su", val: 50 * ratio, unit: "g" },
-    { name: "Choya", val: 150 * ratio, unit: "g" },
-    { name: "Sake", val: 200 * ratio, unit: "g" },
-    { name: "Cukier Muscovado", val: 40 * ratio, unit: "g" },
-    { name: "MSG", val: 30 * ratio, unit: "g" },
-    { name: "Niboshi Dashi 10%", val: 400 * ratio, unit: "g" },
-    { name: "Sól pomarańczowa", val: 100 * ratio, unit: "g" }
-  ];
-
-  renderTable('shoyuTable', items);
-  
-  const bowlHTML = `<div class="highlight-title">Parametry miski Shoyu:</div>
-  Pojemność wywaru: 350 ml<br>Ilość tare: 35 ml<br>Docelowa zasolenie miski: ~1.45%`;
-  document.getElementById('shoyuBowlParams').innerHTML = bowlHTML;
-}
-
-function calculateFuyu(){
-  const baseTokujo = 2846;
-  const tokujo = parseVal('fuyuTokujo');
-  const ratio = tokujo / baseTokujo;
-
-  const items = [
-    { name: "Tokujō shōyu", val: 2846 * ratio, unit: "ml" },
-    { name: "Koikuchi shōyu", val: 2846 * ratio, unit: "ml" },
-    { name: "Sake", val: 2846 * ratio, unit: "g" },
-    { name: "Herbata zimowa", val: 517 * ratio, unit: "g" },
-    { name: "Sól pomarańczowa", val: 323 * ratio, unit: "g" },
-    { name: "Ocet czarny", val: 233 * ratio, unit: "ml" },
-    { name: "Sok pomarańczowy", val: 142 * ratio, unit: "ml" },
-    { name: "MSG", val: 91 * ratio, unit: "g" },
-    { name: "Skórka pomarańczowa", val: 52 * ratio, unit: "g" },
-    { name: "Anyż gwiaździsty", val: 52 * ratio, unit: "szt." },
-    { name: "Laska cynamonu", val: 52 * ratio, unit: "szt." }
-  ];
-
-  renderTable('fuyuTable', items);
-}
-
-function calculateMiso(){
-  const baseShiro = 220;
-  const shiro = parseVal('misoShiro');
-  const ratio = shiro / baseShiro;
-
-  const items = [
-    { name: "Saikyo Shiro Miso", val: 220 * ratio, unit: "g" },
-    { name: "Aka Miso", val: 110 * ratio, unit: "g" },
-    { name: "Shinshu Miso", val: 110 * ratio, unit: "g" },
-    { name: "Pieczona gruszka", val: 150 * ratio, unit: "g" },
-    { name: "Czarny czosnek", val: 40 * ratio, unit: "g" },
-    { name: "Sake", val: 60 * ratio, unit: "ml" },
-    { name: "Mirin", val: 60 * ratio, unit: "ml" },
-    { name: "Olej sezamowy", val: 30 * ratio, unit: "ml" },
-    { name: "Imbir", val: 20 * ratio, unit: "g" },
-    { name: "Sól", val: 15 * ratio, unit: "g" }
-  ];
-
-  renderTable('misoTable', items);
-}
-
-function calculateSakura(){
-  const baseTamari = 978.7;
-  const tamari = parseVal('sakuraTamari');
-  const ratio = tamari / baseTamari;
-
-  const items = [
-    { name: "Shiro Shoyu", val: 978.7 * ratio, unit: "g" },
-    { name: "Sake", val: 200 * ratio, unit: "g" },
-    { name: "Whisky", val: 50 * ratio, unit: "g" },
-    { name: "Kwiaty sakury (marynowane)", val: 30 * ratio, unit: "g" },
-    { name: "Sól", val: 80 * ratio, unit: "g" },
-    { name: "Cukier", val: 25 * ratio, unit: "g" },
-    { name: "MSG", val: 15 * ratio, unit: "g" }
-  ];
-
-  renderTable('sakuraTable', items);
-}
-
-function calculateNoodles(){
-  const baseFlour = 475;
-  const flour = parseVal('nissinFlour');
-  const ratio = flour / baseFlour;
-
-  const items = [
-    { name: "Mąka Nissin Seifun Toka No. 1", val: 475 * ratio, unit: "g" },
-    { name: "Mąka Manitoba", val: 250 * ratio, unit: "g" },
-    { name: "Mąka Caputo Integrale", val: 75 * ratio, unit: "g" },
-    { name: "Woda (Hydratacja 37,5%)", val: 300 * ratio, unit: "ml" },
-    { name: "Kansui (1,0%)", val: 8 * ratio, unit: "g" },
-    { name: "Sól (1,0%)", val: 8 * ratio, unit: "g" }
-  ];
-
-  renderTable('noodlesTable', items);
-}
-
-function calculateWingsMarinade(){
-  const baseSoy = 300;
-  const soy = parseVal('soySauceWings');
-  const ratio = soy / baseSoy;
-
-  const items = [
-    { name: "Sos sojowy", val: 300 * ratio, unit: "ml" },
-    { name: "Sake", val: 150 * ratio, unit: "ml" },
-    { name: "Mirin", val: 100 * ratio, unit: "ml" },
-    { name: "Czosnek (przetarty)", val: 30 * ratio, unit: "g" },
-    { name: "Imbir (przetarty)", val: 30 * ratio, unit: "g" },
-    { name: "Olej sezamowy", val: 20 * ratio, unit: "ml" },
-    { name: "Cukier", val: 25 * ratio, unit: "g" }
-  ];
-
-  renderTable('wingsMarinadeTable', items);
-}
-
-function calculatePonzu(){
-  const baseSyrup = 50;
-  const syrup = parseVal('ponzuSyrup');
-  const ratio = syrup / baseSyrup;
-
-  const items = [
-    { name: "Syrop z yuzu", val: 50 * ratio, unit: "ml" },
-    { name: "Koncentrat yuzu", val: 50 * ratio, unit: "ml" },
-    { name: "Jasny sos sojowy (Shoyu)", val: 400 * ratio, unit: "ml" },
-    { name: "Mirin", val: 200 * ratio, unit: "ml" },
-    { name: "Ocet ponzu (np. Otafuku)", val: 100 * ratio, unit: "ml" },
-    { name: "Kombu", val: 12.5 * ratio, unit: "g" },
-    { name: "Cukier muscovado", val: 15 * ratio, unit: "g" },
-    { name: "Cukier trzcinowy", val: 15 * ratio, unit: "g" }
-  ];
-
-  renderTable('ponzuTable', items);
-}
-
-function renderTable(containerId, items){
-  let total = 0;
-  let html = `<table class="recipe-table">
-    <thead><tr><th>Składnik</th><th>Ilość</th></tr></thead><tbody>`;
-
-  items.forEach(item => {
-    html += `<tr><td>${item.name}</td><td>${item.val.toFixed(1)} ${item.unit}</td></tr>`;
-    if(item.unit === 'g' || item.unit === 'ml') total += item.val;
+    if(item.unit==='g') totalGrams+=item.val;
+    if(item.unit==='ml') totalMl+=item.val;
+    if(item.unit==='szt.') totalPieces+=item.val;
   });
 
-  if(total > 0){
-    html += `<tr class="recipe-total"><td>ŁĄCZNA MASA / OBJĘTOŚĆ</td><td>${total.toFixed(1)} g/ml</td></tr>`;
+  if(totalGrams>0){
+    html+=`
+      <tr class="recipe-total">
+        <td>ŁĄCZNA MASA</td>
+        <td>${formatNumber(totalGrams,1)} g</td>
+      </tr>
+    `;
   }
-  html += `</tbody></table>`;
 
-  document.getElementById(containerId).innerHTML = html;
+  if(totalMl>0){
+    html+=`
+      <tr class="recipe-total">
+        <td>ŁĄCZNA OBJĘTOŚĆ</td>
+        <td>${formatNumber(totalMl,1)} ml</td>
+      </tr>
+    `;
+  }
+
+  if(totalPieces>0){
+    html+=`
+      <tr class="recipe-total">
+        <td>ŁĄCZNA LICZBA SZTUK</td>
+        <td>${formatNumber(totalPieces,1)} szt.</td>
+      </tr>
+    `;
+  }
+
+  html+=`
+      </tbody>
+    </table>
+    </div>
+  `;
+
+  container.innerHTML=html;
 }
 
-// Inicjalizacja wyliczeń przy starcie
-window.onload = function(){
+function validateScale(value,containerId){
+  if(value>0) return true;
+
+  const container=document.getElementById(containerId);
+  if(container){
+    container.innerHTML=
+      '<div class="info">Wprowadź wartość większą od zera.</div>';
+  }
+  return false;
+}
+
+// ==========================================
+// SHIO CALCULATOR
+// ==========================================
+
+function calculateShio(){
+  const B=parseVal('broth');
+  const Sb=parseVal('brothSalt')/100;
+  const St=parseVal('tareSalt')/100;
+  const Sf=parseVal('finalSalt')/100;
+
+  const result=document.getElementById('shioResult');
+  const explanation=document.getElementById('shioExplanation');
+
+  if(B<=0 || Sb<0 || St<=0 || Sf<=0){
+    result.innerText='Sprawdź dane';
+    explanation.innerText='Wszystkie wartości muszą być prawidłowe.';
+    return;
+  }
+
+  if(St<=Sf){
+    result.innerText='Błąd danych';
+    explanation.innerText='Zasolenie tare musi być wyższe od docelowego zasolenia miski.';
+    return;
+  }
+
+  if(Sb>=Sf){
+    result.innerText='Błąd danych';
+    explanation.innerText='Zasolenie wywaru musi być niższe od docelowego poziomu.';
+    return;
+  }
+
+  const T=(B*(Sf-Sb))/(St-Sf);
+
+  result.innerText=formatNumber(T,1)+' g';
+  explanation.innerText=
+    'Wyliczenie przy założeniu, że 1 ml wywaru odpowiada 1 g masy.';
+}
+
+// ==========================================
+// SHIO ORENJI
+// ==========================================
+
+function calculateOrenji(){
+  const dashi=parseVal('orenjiDashi');
+
+  if(!validateScale(dashi,'orenjiTable')) return;
+
+  const items=[
+    {name:'Katsoubushi dashi',val:dashi*1.000000,unit:'ml'},
+    {name:'Cukier',val:dashi*0.085036,unit:'g'},
+    {name:'Ocet yuzu ponzu (żółty cytrusowy ocet)',val:dashi*0.033298,unit:'ml'},
+    {name:'Shiro shoyu (sos pszeniczny)',val:dashi*0.066331,unit:'ml'},
+    {name:'Sól pomarańczowa',val:dashi*0.160520,unit:'g'},
+    {name:'MSG',val:dashi*0.020032,unit:'g'}
+  ];
+
+  renderTable('orenjiTable',items);
+}
+
+// ==========================================
+// YUZU KOSHO
+// ==========================================
+
+function calculateYuzu(){
+  const baseTsuyu=508;
+  const tsuyu=parseVal('yuzuTsuyu');
+
+  if(!validateScale(tsuyu,'yuzuTable')) return;
+
+  const ratio=tsuyu/baseTsuyu;
+
+  const items=[
+    {name:'Tsuyu',val:508*ratio,unit:'g'},
+    {name:'Sok z cytryny',val:140*ratio,unit:'g'},
+    {name:'Yuzu kosho',val:70*ratio,unit:'g'},
+    {name:'Sól',val:90*ratio,unit:'g'},
+    {name:'Cukier',val:20*ratio,unit:'g'},
+    {name:'Sake',val:50*ratio,unit:'g'}
+  ];
+
+  renderTable('yuzuTable',items);
+}
+
+// ==========================================
+// GOLDEN SHOYU AOJISO
+// ==========================================
+
+function calculateShoyu(){
+  const baseTamari=1470;
+  const tamari=parseVal('shoyuTamari');
+
+  if(!validateScale(tamari,'shoyuTable')) return;
+
+  const ratio=tamari/baseTamari;
+
+  const items=[
+    {name:'Shiro Tamari',val:1470*ratio,unit:'g'},
+    {name:'Yamasa Koikuchi Shoyu',val:200*ratio,unit:'g'},
+    {name:'Kousyo Aojiso',val:200*ratio,unit:'g'},
+    {name:'Ume su',val:50*ratio,unit:'g'},
+    {name:'Choya',val:150*ratio,unit:'g'},
+    {name:'Sake',val:200*ratio,unit:'g'},
+    {name:'Cukier Muscovado',val:40*ratio,unit:'g'},
+    {name:'MSG',val:30*ratio,unit:'g'},
+    {name:'Niboshi Dashi 10%',val:400*ratio,unit:'g'},
+    {name:'Sól pomarańczowa',val:100*ratio,unit:'g'}
+  ];
+
+  renderTable('shoyuTable',items);
+
+  document.getElementById('shoyuBowlParams').innerHTML=`
+    <div class="highlight-title">Parametry miski Golden Shoyu</div>
+    Pojemność wywaru: <strong>350 ml</strong><br>
+    Ilość tare: <strong>35 ml</strong><br>
+    Docelowe zasolenie miski: <strong>około 1,45%</strong>
+  `;
+}
+
+// ==========================================
+// FUYU SPICE SHOYU
+// ==========================================
+
+function calculateFuyu(){
+  const baseTokujo=2846;
+  const tokujo=parseVal('fuyuTokujo');
+
+  if(!validateScale(tokujo,'fuyuTable')) return;
+
+  const ratio=tokujo/baseTokujo;
+
+  const items=[
+    {name:'Tokujō shōyu',val:2846*ratio,unit:'ml'},
+    {name:'Koikuchi shōyu',val:2846*ratio,unit:'ml'},
+    {name:'Sake',val:2846*ratio,unit:'g'},
+    {name:'Herbata zimowa',val:517*ratio,unit:'g'},
+    {name:'Sól pomarańczowa',val:323*ratio,unit:'g'},
+    {name:'Ocet czarny',val:233*ratio,unit:'ml'},
+    {name:'Sok pomarańczowy',val:142*ratio,unit:'ml'},
+    {name:'MSG',val:91*ratio,unit:'g'},
+    {name:'Skórka pomarańczowa',val:52*ratio,unit:'g'},
+    {name:'Anyż gwiaździsty',val:52*ratio,unit:'szt.'},
+    {name:'Laska cynamonu',val:52*ratio,unit:'szt.'}
+  ];
+
+  renderTable('fuyuTable',items);
+}
+
+// ==========================================
+// MISO TARE
+// ==========================================
+
+function calculateMiso(){
+  const baseShiro=220;
+  const shiro=parseVal('misoShiro');
+
+  if(!validateScale(shiro,'misoTable')) return;
+
+  const ratio=shiro/baseShiro;
+
+  const items=[
+    {name:'Saikyo Shiro Miso',val:220*ratio,unit:'g'},
+    {name:'Aka Miso',val:110*ratio,unit:'g'},
+    {name:'Shinshu Miso',val:110*ratio,unit:'g'},
+    {name:'Pieczona gruszka',val:150*ratio,unit:'g'},
+    {name:'Czarny czosnek',val:40*ratio,unit:'g'},
+    {name:'Sake',val:60*ratio,unit:'ml'},
+    {name:'Mirin',val:60*ratio,unit:'ml'},
+    {name:'Olej sezamowy',val:30*ratio,unit:'ml'},
+    {name:'Imbir',val:20*ratio,unit:'g'},
+    {name:'Sól',val:15*ratio,unit:'g'}
+  ];
+
+  renderTable('misoTable',items);
+}
+
+// ==========================================
+// SAKURA SHIRO SHOYU
+// ==========================================
+
+function calculateSakura(){
+  const baseShiro=1128.7;
+  const shiro=parseVal('sakuraTamari');
+
+  if(!validateScale(shiro,'sakuraTable')) return;
+
+  const ratio=shiro/baseShiro;
+
+  const items=[
+    {name:'Biały sos pszeniczny (Shiro Shoyu)',val:1128.7*ratio,unit:'g'},
+    {name:'Zwykłe sake',val:360*ratio,unit:'g'},
+    {name:'Sakura-sake (wiśnie macerowane minimum 2 tygodnie)',val:200*ratio,unit:'g'},
+    {name:'Whisky Sakura',val:40*ratio,unit:'g'},
+    {name:'Cukier',val:158*ratio,unit:'g'},
+    {name:'Ocet wiśniowy',val:56.4*ratio,unit:'g'},
+    {name:'Sól z sakury',val:35*ratio,unit:'g'},
+    {name:'Sól zwykła',val:44*ratio,unit:'g'},
+    {name:'MSG',val:13.5*ratio,unit:'g'}
+  ];
+
+  renderTable('sakuraTable',items);
+
+  const totalSalt=(1128.7*0.17+79)*ratio;
+  const totalMass=2035.6*ratio;
+  const saltPercent=(totalSalt/totalMass)*100;
+  const saltIn35g=35*saltPercent/100;
+
+  document.getElementById('sakuraBowlParams').innerHTML=`
+    <div class="highlight-title">Parametry Sakura Shiro Shoyu</div>
+    Masa partii: <strong>${formatNumber(totalMass,1)} g</strong><br>
+    Sól z Shiro Shoyu (17%): <strong>${formatNumber(191.879*ratio,3)} g</strong><br>
+    Sól dodana: <strong>${formatNumber(79*ratio,1)} g</strong><br>
+    Łączna ilość soli: <strong>${formatNumber(totalSalt,3)} g</strong><br>
+    Zasolenie gotowej tare: <strong>${formatNumber(saltPercent,2)}%</strong><br>
+    Sól w 35 g tare: <strong>${formatNumber(saltIn35g,2)} g</strong>
+    <div class="info">
+      Parametry referencyjne miski: 350 ml wywaru i 35 ml tare.
+      Docelowe zasolenie 1,45% wymaga uwzględnienia rzeczywistego
+      zasolenia wywaru oraz masy 35 ml gotowej tare.
+    </div>
+  `;
+}
+
+// ==========================================
+// RAMEN NOODLES
+// ==========================================
+
+function calculateNoodles(){
+  const baseFlour=475;
+  const flour=parseVal('nissinFlour');
+
+  if(!validateScale(flour,'noodlesTable')) return;
+
+  const ratio=flour/baseFlour;
+
+  const items=[
+    {name:'Mąka Nissin Seifun Toka No. 1',val:475*ratio,unit:'g'},
+    {name:'Mąka Manitoba',val:250*ratio,unit:'g'},
+    {name:'Mąka Caputo Integrale',val:75*ratio,unit:'g'},
+    {name:'Woda (hydratacja 37,5%)',val:300*ratio,unit:'ml'},
+    {name:'Kansui (1,0%)',val:8*ratio,unit:'g'},
+    {name:'Sól (1,0%)',val:8*ratio,unit:'g'}
+  ];
+
+  renderTable('noodlesTable',items);
+}
+
+// ==========================================
+// KARAAGE MARINADE
+// ==========================================
+
+function calculateWingsMarinade(){
+  const baseSoy=300;
+  const soy=parseVal('soySauceWings');
+
+  if(!validateScale(soy,'wingsMarinadeTable')) return;
+
+  const ratio=soy/baseSoy;
+
+  const items=[
+    {name:'Sos sojowy',val:300*ratio,unit:'ml'},
+    {name:'Sake',val:150*ratio,unit:'ml'},
+    {name:'Mirin',val:100*ratio,unit:'ml'},
+    {name:'Czosnek (przetarty)',val:30*ratio,unit:'g'},
+    {name:'Imbir (przetarty)',val:30*ratio,unit:'g'},
+    {name:'Olej sezamowy',val:20*ratio,unit:'ml'},
+    {name:'Cukier',val:25*ratio,unit:'g'}
+  ];
+
+  renderTable('wingsMarinadeTable',items);
+}
+
+// ==========================================
+// YUZU PONZU
+// ==========================================
+
+function calculatePonzu(){
+  const baseSyrup=50;
+  const syrup=parseVal('ponzuSyrup');
+
+  if(!validateScale(syrup,'ponzuTable')) return;
+
+  const ratio=syrup/baseSyrup;
+
+  const items=[
+    {name:'Syrop z yuzu',val:50*ratio,unit:'ml'},
+    {name:'Koncentrat yuzu',val:50*ratio,unit:'ml'},
+    {name:'Jasny sos sojowy (Shoyu)',val:400*ratio,unit:'ml'},
+    {name:'Mirin',val:200*ratio,unit:'ml'},
+    {name:'Ocet ponzu (np. Otafuku)',val:100*ratio,unit:'ml'},
+    {name:'Kombu',val:12.5*ratio,unit:'g'},
+    {name:'Cukier muscovado',val:15*ratio,unit:'g'},
+    {name:'Cukier trzcinowy',val:15*ratio,unit:'g'}
+  ];
+
+  renderTable('ponzuTable',items);
+}
+
+// ==========================================
+// INITIALIZATION
+// ==========================================
+
+window.addEventListener('DOMContentLoaded',()=>{
   calculateShio();
   calculateOrenji();
   calculateYuzu();
@@ -699,7 +1302,8 @@ window.onload = function(){
   calculateNoodles();
   calculateWingsMarinade();
   calculatePonzu();
-};
+});
+
 </script>
 </body>
 </html>
