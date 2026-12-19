@@ -1,5 +1,5 @@
 
-const CACHE_NAME = 'ramen-lab-v2';
+const CACHE_NAME = 'ramen-lab-v3';
 
 const CORE_ASSETS = [
   './',
