@@ -1,10 +1,12 @@
 
-const CACHE_NAME = 'ramen-lab-v5';
+const CACHE_NAME = 'ramen-lab-v6';
 
 const CORE_ASSETS = [
   './',
   './index.html',
-  './manifest.json'
+  './manifest.json',
+  './icon-192.svg',
+  './icon-512.svg'
 ];
 
 // Instalacja Service Workera
