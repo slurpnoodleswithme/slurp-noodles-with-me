@@ -407,6 +407,18 @@ footer{
 .gallery-placeholder{display:flex;align-items:center;justify-content:center;aspect-ratio:4/3;padding:20px;text-align:center;color:var(--muted);background:linear-gradient(145deg,#22251f,#121513);font-size:13px;}
 .gallery-placeholder[hidden]{display:none!important;}
 .gallery-infographic img{object-fit:contain;aspect-ratio:1/1;background:#f4f0e5;}
+.gallery-folders{display:grid;gap:14px;margin-top:26px;}
+.ramen-folder{display:flex;align-items:center;gap:16px;width:100%;padding:12px;text-align:left;color:var(--text);background:linear-gradient(145deg,var(--surface2),var(--surface));border:1px solid var(--border);border-radius:16px;cursor:pointer;transition:.2s ease;}
+.ramen-folder:hover{border-color:var(--accent);transform:translateY(-2px);box-shadow:var(--shadow);}
+.ramen-folder>img{width:104px;height:88px;object-fit:cover;border-radius:11px;background:#242824;flex-shrink:0;}
+.folder-meta{display:flex;flex-direction:column;gap:5px;min-width:0;}
+.folder-meta strong{font-size:16px;}
+.folder-meta small{color:var(--muted);font-size:12px;}
+.folder-arrow{margin-left:auto;color:var(--accent);font-size:32px;padding:0 10px;}
+.ramen-folder-content[hidden]{display:none!important;}
+.ramen-folder-content{animation:pageIn .25s ease;}
+@media(max-width:420px){.ramen-folder>img{width:82px;height:76px;}.folder-meta strong{font-size:14px;}}
+
 
 @media(max-width:700px){
   .calculator{grid-template-columns:1fr;}
@@ -851,20 +863,54 @@ footer{
 <!-- RAMEN GALLERY -->
 <section id="gallery" class="page">
   <h1>📸 Galeria ramenów</h1>
-  <p class="gallery-intro">Autorskie miski, kompozycje smakowe i eksperymenty z kuchni Ramen Lab. To miejsce na fotografie Twoich ramenów.</p>
-  <div class="gallery-grid">
-    <figure class="gallery-item">
-      <img src="./file_00000000c6e0722fbb64a042c54daa7a.png" alt="Matcha Shio Ramen — zielony bulion matcha, chashu, makaron Hakata i ajitama" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.hidden=false">
-      <div class="gallery-placeholder" hidden>Dodaj plik file_00000000c6e0722fbb64a042c54daa7a.png</div>
-      <figcaption class="gallery-caption">Matcha Shio Ramen · 抹茶塩ラーメン</figcaption>
-    </figure>
-    <figure class="gallery-item gallery-infographic">
-      <img src="./file_000000006978722f9f7c78c1d526cf99.png" alt="Infografika Matcha Shio Ramen — składniki i koncepcja dania" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.hidden=false">
-      <div class="gallery-placeholder" hidden>Dodaj plik file_000000006978722f9f7c78c1d526cf99.png</div>
-      <figcaption class="gallery-caption">Matcha Shio · koncepcja i składniki</figcaption>
-    </figure>
+  <p class="gallery-intro">Wybierz folder z autorskim ramenem. W środku znajdziesz fotografię miski i infografikę z kompozycją składników.</p>
+
+  <div id="ramen-folder-list" class="gallery-folders">
+    <button class="ramen-folder" onclick="openRamenFolder('matcha')">
+      <img src="./file_00000000c6e0722fbb64a042c54daa7a.png" alt="Matcha Shio Ramen" loading="lazy">
+      <span class="folder-meta"><strong>🍵 Matcha Shio Ramen</strong><small>抹茶塩ラーメン · 2 fotografie</small></span>
+      <span class="folder-arrow">›</span>
+    </button>
+    <button class="ramen-folder" onclick="openRamenFolder('ume')">
+      <img src="./images/ramen/ume-kamo-shoyu/ume-kamo-shoyu.jpg" alt="Ume Kamo Shoyu Ramen" loading="lazy" onerror="this.src='./file_00000000c6e0722fbb64a042c54daa7a.png';this.style.opacity='.45'">
+      <span class="folder-meta"><strong>🦆 Ume Kamo Shoyu Ramen</strong><small>梅鴨醤油ラーメン · 2 fotografie</small></span>
+      <span class="folder-arrow">›</span>
+    </button>
   </div>
-  <div class="info"><strong>Galeria Ramen Lab:</strong> kolejne autorskie miski będą dodawane w tym miejscu wraz ze zdjęciami i opisami.</div>
+
+  <div id="ramen-folder-matcha" class="ramen-folder-content" hidden>
+    <button class="back-btn" onclick="closeRamenFolder()">← Wróć do galerii</button>
+    <h2>🍵 Matcha Shio Ramen</h2>
+    <p class="gallery-intro">抹茶塩ラーメン · Shio w nowoczesnej odsłonie z matchą, umami z tuńczyka bonito i aromatem niboshi.</p>
+    <div class="gallery-grid">
+      <figure class="gallery-item">
+        <img src="./file_00000000c6e0722fbb64a042c54daa7a.png" alt="Matcha Shio Ramen — fotografia gotowej miski" loading="lazy">
+        <figcaption class="gallery-caption">Matcha Shio Ramen · fotografia miski</figcaption>
+      </figure>
+      <figure class="gallery-item gallery-infographic">
+        <img src="./file_000000006978722f9f7c78c1d526cf99.png" alt="Infografika Matcha Shio Ramen — składniki i koncepcja dania" loading="lazy">
+        <figcaption class="gallery-caption">Matcha Shio · koncepcja i składniki</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <div id="ramen-folder-ume" class="ramen-folder-content" hidden>
+    <button class="back-btn" onclick="closeRamenFolder()">← Wróć do galerii</button>
+    <h2>🦆 Ume Kamo Shoyu Ramen</h2>
+    <p class="gallery-intro">梅鴨醤油ラーメン · Shoyu z kaczką, ume, niboshi i świeżymi, aromatycznymi dodatkami.</p>
+    <div class="gallery-grid">
+      <figure class="gallery-item">
+        <img src="./images/ramen/ume-kamo-shoyu/ume-kamo-shoyu.jpg" alt="Ume Kamo Shoyu Ramen — fotografia gotowej miski" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.hidden=false">
+        <div class="gallery-placeholder" hidden>Fotografia miski zostanie umieszczona w folderze Ume Kamo.</div>
+        <figcaption class="gallery-caption">Ume Kamo Shoyu · fotografia miski</figcaption>
+      </figure>
+      <figure class="gallery-item gallery-infographic">
+        <img src="./images/ramen/ume-kamo-shoyu/ume-kamo-shoyu-infografika.jpg" alt="Infografika Ume Kamo Shoyu Ramen — składniki i koncepcja" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.hidden=false">
+        <div class="gallery-placeholder" hidden>Infografika zostanie umieszczona w folderze Ume Kamo.</div>
+        <figcaption class="gallery-caption">Ume Kamo · koncepcja i składniki</figcaption>
+      </figure>
+    </div>
+  </div>
 </section>
 
 <!-- RECIPES -->
@@ -908,6 +954,20 @@ footer{
 // ==========================================
 // RAMEN LAB 2.1 — CORE ENGINE
 // ==========================================
+
+function openRamenFolder(folder){
+  document.getElementById('ramen-folder-list').hidden=true;
+  document.querySelectorAll('.ramen-folder-content').forEach(el=>el.hidden=true);
+  const target=document.getElementById('ramen-folder-'+folder);
+  if(target) target.hidden=false;
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function closeRamenFolder(){
+  document.querySelectorAll('.ramen-folder-content').forEach(el=>el.hidden=true);
+  document.getElementById('ramen-folder-list').hidden=false;
+  window.scrollTo({top:0,behavior:'smooth'});
+}
 
 function showPage(pageId, btn){
   document.querySelectorAll('.page').forEach(page=>{
