@@ -1,24 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
-<defs>
- <radialGradient id="bg" cx="50%" cy="42%" r="70%"><stop offset="0" stop-color="#211b18"/><stop offset="1" stop-color="#050505"/></radialGradient>
- <linearGradient id="red" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff5140"/><stop offset="1" stop-color="#a90012"/></linearGradient>
- <linearGradient id="cream" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff0d6"/><stop offset="1" stop-color="#d9b98b"/></linearGradient>
-</defs>
-<rect width="512" height="512" rx="112" fill="url(#bg)"/>
-<circle cx="256" cy="256" r="224" fill="none" stroke="url(#red)" stroke-width="15"/>
-<circle cx="256" cy="256" r="207" fill="none" stroke="#f3d9b4" stroke-opacity=".35" stroke-width="3" stroke-dasharray="3 12"/>
-<path d="M56 202 C104 153 126 145 158 177 C179 198 180 222 197 238 C164 228 143 210 128 191 C112 174 95 181 56 202Z" fill="#f3dfc5"/>
-<path d="M57 219 C100 185 124 185 146 207 C164 225 173 246 196 256 C156 254 131 239 114 218 C100 201 83 207 57 219Z" fill="#1e4051" stroke="#f3dfc5" stroke-width="5"/>
-<g fill="none" stroke="#f3dfc5" stroke-width="5" stroke-linecap="round"><path d="M78 230q22-18 40-3"/><path d="M91 245q19-15 35-2"/><path d="M112 260q16-10 29 0"/></g>
-<text x="256" y="146" text-anchor="middle" fill="url(#cream)" font-family="Impact,Arial Black,sans-serif" font-size="75" font-weight="900" letter-spacing="2">SLURP</text>
-<text x="256" y="190" text-anchor="middle" fill="#f6e8d2" font-family="Arial,sans-serif" font-size="28" font-weight="800" letter-spacing="3">NOODLES WITH ME</text>
-<path d="M116 298 Q256 268 396 298 L374 373 Q256 421 138 373Z" fill="#090909" stroke="url(#red)" stroke-width="12"/>
-<path d="M133 306 Q256 333 379 306" fill="none" stroke="#f4d8b2" stroke-width="9" stroke-linecap="round"/>
-<path d="M154 312 Q165 278 191 287 Q215 300 224 313 M190 310 Q201 269 228 281 Q248 291 254 314 M228 311 Q240 270 265 280 Q285 292 289 314 M266 312 Q280 276 305 287 Q325 299 328 315" fill="none" stroke="#e8b66d" stroke-width="9" stroke-linecap="round"/>
-<path d="M150 345 Q256 381 362 345" fill="none" stroke="#f0c98e" stroke-width="7" stroke-linecap="round"/>
-<path d="M167 362 Q256 392 345 362" fill="none" stroke="#b65b2b" stroke-width="6" stroke-linecap="round"/>
-<path d="M190 252 L352 216 M205 263 L367 227" stroke="#d7a45e" stroke-width="9" stroke-linecap="round"/>
-<g fill="#e7b0a1"><path d="M376 160q-17-25 8-34q-3 21 15 24q-20 1-23 10Z"/><path d="M405 185q-13-21 8-29q-1 18 14 21q-17 1-22 8Z"/><path d="M352 190q-13-19 7-26q-1 17 13 19q-16 1-20 7Z"/></g>
-<text x="256" y="454" text-anchor="middle" fill="#ff4035" font-family="Arial,sans-serif" font-size="31" font-weight="900" letter-spacing="7">RAMEN LAB</text>
-<path d="M130 466 H382" stroke="#e8d2b1" stroke-opacity=".55" stroke-width="2"/>
-</svg>
+<defs><linearGradient id="b" x2="0" y2="1"><stop stop-color="#172b35"/><stop offset="1" stop-color="#050607"/></linearGradient><linearGradient id="s" x2="0" y2="1"><stop stop-color="#ff392c"/><stop offset="1" stop-color="#a80f18"/></linearGradient><clipPath id="c"><circle cx="256" cy="256" r="238"/></clipPath></defs>
+<rect width="512" height="512" rx="72" fill="#050505"/><g clip-path="url(#c)">
+<circle cx="256" cy="256" r="238" fill="url(#b)"/><circle cx="256" cy="180" r="160" fill="url(#s)"/>
+<path d="M-20 265 Q35 180 90 255 Q130 165 185 260 Q230 190 275 265 Q330 180 380 260 Q435 180 540 265 L540 370 L-20 370Z" fill="#f3dfb7" stroke="#101316" stroke-width="12"/>
+<path d="M-15 285 Q55 225 112 292 Q165 225 220 292 Q280 220 338 292 Q405 225 530 285" fill="none" stroke="#143746" stroke-width="28"/><path d="M-20 325 Q50 265 120 330 Q185 265 250 330 Q320 260 390 330 Q455 275 540 320" fill="none" stroke="#f5dfb5" stroke-width="15"/>
+<path d="M95 250 L255 85 L410 250Z" fill="#111619" stroke="#f6e5c4" stroke-width="11"/><path d="M211 130 L255 85 L299 130 L275 126 L256 144 L238 126Z" fill="#f6e5c4"/>
+<path d="M86 305 Q256 260 426 305 L398 402 Q256 452 114 402Z" fill="#080a0b" stroke="#f3d9aa" stroke-width="10"/><ellipse cx="256" cy="315" rx="171" ry="57" fill="#17191a" stroke="#f3d9aa" stroke-width="9"/><ellipse cx="256" cy="313" rx="145" ry="39" fill="#7d291d"/>
+<path d="M145 311 Q190 260 210 310 T275 306 T350 305" fill="none" stroke="#e9a94f" stroke-width="13" stroke-linecap="round"/><path d="M196 304 Q205 270 223 280 Q241 290 225 316 Q210 333 196 304Z" fill="#fff0cb"/><ellipse cx="211" cy="299" rx="10" ry="13" fill="#e88a22"/><path d="M263 286 Q290 260 316 288 Q337 310 309 326 Q278 339 263 312Z" fill="#a94d32" stroke="#e8b17a" stroke-width="5"/><path d="M337 281 Q360 260 376 280 L367 326 L338 318Z" fill="#162b30" stroke="#e5d1a7" stroke-width="4"/>
+<path d="M275 105 L435 28 M290 119 L448 44" stroke="#b77b3c" stroke-width="10" stroke-linecap="round"/><path d="M274 110 Q290 155 307 110 Q322 75 337 111 Q350 144 366 104" fill="none" stroke="#f6d9a5" stroke-width="10" stroke-linecap="round"/>
+<g fill="#f17c77"><circle cx="390" cy="170" r="12"/><circle cx="415" cy="190" r="9"/><circle cx="372" cy="198" r="8"/><circle cx="395" cy="211" r="7"/></g><path d="M380 162 Q412 142 449 160" fill="none" stroke="#291b18" stroke-width="7"/></g>
+<circle cx="256" cy="256" r="238" fill="none" stroke="#e12c25" stroke-width="13" stroke-dasharray="820 28 120 22"/><path d="M70 440 Q256 485 442 440" fill="none" stroke="#e12c25" stroke-width="8" stroke-linecap="round"/><text x="256" y="470" fill="#f6dfb8" font-family="Impact,Arial Black,sans-serif" font-size="48" font-weight="900" text-anchor="middle" letter-spacing="2">SLURP</text></svg>
