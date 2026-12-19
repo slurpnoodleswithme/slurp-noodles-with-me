@@ -397,6 +397,15 @@ footer{
   letter-spacing:.5px;
 }
 
+
+/* RAMEN PHOTO GALLERY */
+.gallery-intro{color:var(--muted);max-width:780px;line-height:1.75;}
+.gallery-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:26px;}
+.gallery-item{margin:0;overflow:hidden;border:1px solid var(--border);border-radius:16px;background:var(--surface);box-shadow:var(--shadow);}
+.gallery-item img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:#20231f;}
+.gallery-caption{padding:13px 15px;color:var(--text);font-weight:700;font-size:14px;}
+.gallery-placeholder{display:flex;align-items:center;justify-content:center;aspect-ratio:4/3;padding:20px;text-align:center;color:var(--muted);background:linear-gradient(145deg,#22251f,#121513);font-size:13px;}
+
 @media(max-width:700px){
   .calculator{grid-template-columns:1fr;}
   .full{grid-column:auto;}
@@ -439,6 +448,7 @@ footer{
   <button id="btn-wings" class="nav-btn" onclick="showPage('wings',this)">🍗 Skrzydełka</button>
   <button id="btn-ponzu" class="nav-btn" onclick="showPage('ponzu',this)">🍋 Yuzu Ponzu</button>
   <button id="btn-catering" class="nav-btn" onclick="showPage('catering',this)">🍣 Catering</button>
+  <button id="btn-gallery" class="nav-btn" onclick="showPage('gallery',this)">📸 Galeria ramenów</button>
   <button id="btn-recipes" class="nav-btn" onclick="showPage('recipes',this)">📚 Przepisy</button>
 </nav>
 
@@ -833,6 +843,22 @@ footer{
       <strong>Obszar:</strong> Łódź, województwo łódzkie oraz cała Polska po wcześniejszym ustaleniu.
     </div>
   </div>
+</section>
+
+
+<!-- RAMEN GALLERY -->
+<section id="gallery" class="page">
+  <h1>📸 Galeria ramenów</h1>
+  <p class="gallery-intro">Autorskie miski, kompozycje smakowe i eksperymenty z kuchni Ramen Lab. To miejsce na fotografie Twoich ramenów.</p>
+  <div class="gallery-grid">
+    <figure class="gallery-item"><div class="gallery-placeholder">Miejsce na zdjęcie ramen-01.jpg</div><img src="images/ramen/ramen-01.jpg" alt="Autorski ramen — fotografia 1" loading="lazy" onerror="this.style.display='none'"><figcaption class="gallery-caption">Autorski ramen · 01</figcaption></figure>
+    <figure class="gallery-item"><div class="gallery-placeholder">Miejsce na zdjęcie ramen-02.jpg</div><img src="images/ramen/ramen-02.jpg" alt="Autorski ramen — fotografia 2" loading="lazy" onerror="this.style.display='none'"><figcaption class="gallery-caption">Autorski ramen · 02</figcaption></figure>
+    <figure class="gallery-item"><div class="gallery-placeholder">Miejsce na zdjęcie ramen-03.jpg</div><img src="images/ramen/ramen-03.jpg" alt="Autorski ramen — fotografia 3" loading="lazy" onerror="this.style.display='none'"><figcaption class="gallery-caption">Autorski ramen · 03</figcaption></figure>
+    <figure class="gallery-item"><div class="gallery-placeholder">Miejsce na zdjęcie ramen-04.jpg</div><img src="images/ramen/ramen-04.jpg" alt="Autorski ramen — fotografia 4" loading="lazy" onerror="this.style.display='none'"><figcaption class="gallery-caption">Autorski ramen · 04</figcaption></figure>
+    <figure class="gallery-item"><div class="gallery-placeholder">Miejsce na zdjęcie ramen-05.jpg</div><img src="images/ramen/ramen-05.jpg" alt="Autorski ramen — fotografia 5" loading="lazy" onerror="this.style.display='none'"><figcaption class="gallery-caption">Autorski ramen · 05</figcaption></figure>
+    <figure class="gallery-item"><div class="gallery-placeholder">Miejsce na zdjęcie ramen-06.jpg</div><img src="images/ramen/ramen-06.jpg" alt="Autorski ramen — fotografia 6" loading="lazy" onerror="this.style.display='none'"><figcaption class="gallery-caption">Autorski ramen · 06</figcaption></figure>
+  </div>
+  <div class="info"><strong>Jak dodać fotografie:</strong> prześlij zdjęcia do repozytorium w folderze <code>images/ramen/</code> i nazwij je ramen-01.jpg do ramen-06.jpg. Możemy też nadać każdej misce własną nazwę i opis.</div>
 </section>
 
 <!-- RECIPES -->
