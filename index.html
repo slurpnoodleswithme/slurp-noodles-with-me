@@ -462,6 +462,7 @@ footer{
   <button id="btn-shoyu" class="nav-btn" onclick="showPage('shoyu',this)">🍶 Shoyu</button>
   <button id="btn-fuyu" class="nav-btn" onclick="showPage('fuyu',this)">🍁 Fuyu Spice</button>
   <button id="btn-miso" class="nav-btn" onclick="showPage('miso',this)">🥢 Miso</button>
+  <button id="btn-pumpkin" class="nav-btn" onclick="showPage('pumpkin',this)">🎃 Pumpkin Miso Yuzu</button>
   <button id="btn-sakura" class="nav-btn" onclick="showPage('sakura',this)">🌸 Sakura</button>
   <button id="btn-noodles" class="nav-btn" onclick="showPage('noodles',this)">🍜 Makaron</button>
   <button id="btn-kimchi" class="nav-btn" onclick="showPage('kimchi',this)">🌿 Kimchi</button>
@@ -530,6 +531,12 @@ footer{
       <div class="card-icon">🌸</div>
       <h3>Sakura Shiro Shoyu</h3>
       <p>Jasna tare z sakura-sake, whisky Sakura i octem wiśniowym.</p>
+    </div>
+
+    <div class="card" onclick="showPage('pumpkin')">
+      <div class="card-icon">🎃</div>
+      <h3>Pumpkin Miso Yuzu</h3>
+      <p>Dynia, jasne miso, miso yuzu, yuzu kosho i sól pomarańczowa.</p>
     </div>
 
     <div class="card" onclick="showPage('noodles')">
@@ -730,6 +737,31 @@ footer{
     <div class="highlight" id="sakuraBowlParams"></div>
   </div>
 </section>
+<!-- PUMPKIN MISO YUZU -->
+<section id="pumpkin" class="page">
+  <h1>🎃 Pumpkin Miso Yuzu Tare</h1>
+  <p class="intro">Dynia i dwa rodzaje miso połączone z yuzu kosho oraz solą pomarańczową. Kremowa, cytrusowa i wyrazista baza do ramen.</p>
+
+  <div class="lab-card">
+    <div class="highlight">
+      <div class="highlight-title">Porcjowanie</div>
+      Ilość tare na jedną miskę: <strong>75 g</strong>
+    </div>
+
+    <h2>Skalowanie receptury</h2>
+    <p class="intro">Zmień ilość jasnego miso, aby przeliczyć całą recepturę.</p>
+    <div class="scale-box">
+      <div class="field">
+        <label>Jasne miso — g</label>
+        <input id="pumpkinShiro" type="text" inputmode="decimal" value="1000">
+      </div>
+      <button class="calculate" onclick="calculatePumpkin()">PRZELICZ</button>
+    </div>
+    <div id="pumpkinTable"></div>
+    <div class="highlight" id="pumpkinParams"></div>
+  </div>
+</section>
+
 <!-- NOODLES -->
 <section id="noodles" class="page">
   <h1>🍜 Makaron Ramen</h1>
@@ -987,6 +1019,11 @@ footer{
       <div class="card-icon">🍊</div>
       <h3>Sól cytrusowa</h3>
       <p>Sól kłodawska i włoska aromatyzowana skórkami cytrusów.</p>
+    </div>
+    <div class="card" onclick="showPage('pumpkin')">
+      <div class="card-icon">🎃</div>
+      <h3>Pumpkin Miso Yuzu Tare</h3>
+      <p>Autorska tare dyniowo-miso z yuzu kosho. Porcja do ramenu: 75 g.</p>
     </div>
   </div>
 </section>
@@ -1303,6 +1340,46 @@ function calculateFuyu(){
 }
 
 // ==========================================
+// PUMPKIN MISO YUZU TARE
+// ==========================================
+
+function calculatePumpkin(){
+  const baseShiro=1000;
+  const shiro=parseVal('pumpkinShiro');
+
+  if(!validateScale(shiro,'pumpkinTable')) return;
+
+  const ratio=shiro/baseShiro;
+
+  const items=[
+    {name:'Miso jasne',val:1000*ratio,unit:'g'},
+    {name:'Miso yuzu',val:1000*ratio,unit:'g'},
+    {name:'Purée z ugotowanej dyni',val:1250*ratio,unit:'g'},
+    {name:'Yuzu Kosho',val:250*ratio,unit:'g'},
+    {name:'Tare yuzu Kosho',val:250*ratio,unit:'ml'},
+    {name:'Sól pomarańczowa',val:250*ratio,unit:'g'},
+    {name:'MSG',val:30*ratio,unit:'g'}
+  ];
+
+  renderTable('pumpkinTable',items);
+
+  const totalMass=3780*ratio;
+  const portions=totalMass/75;
+
+  document.getElementById('pumpkinParams').innerHTML=`
+    <div class="highlight-title">Parametry Pumpkin Miso Yuzu</div>
+    Masa składników podanych w gramach: <strong>${formatNumber(totalMass,1)} g</strong><br>
+    Tare yuzu Kosho: <strong>${formatNumber(250*ratio,1)} ml</strong><br>
+    Porcja na jedną miskę: <strong>75 g</strong><br>
+    Orientacyjna liczba porcji: <strong>${formatNumber(portions,1)}</strong>
+    <div class="info">
+      Liczba porcji jest orientacyjna i opiera się wyłącznie na sumie składników podanych w gramach.
+      Objętość tare yuzu Kosho (ml) nie została doliczona do masy.
+    </div>
+  `;
+}
+
+// ==========================================
 // MISO TARE
 // ==========================================
 
@@ -1475,6 +1552,7 @@ window.addEventListener('DOMContentLoaded',()=>{
   calculateShoyu();
   calculateFuyu();
   calculateMiso();
+  calculatePumpkin();
   calculateSakura();
   calculateNoodles();
   calculateWingsMarinade();
