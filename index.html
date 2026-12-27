@@ -1114,6 +1114,10 @@ function showPage(pageId, btn){
     if(matchingBtn) matchingBtn.classList.add('active');
   }
 
+  if(window.location.hash !== '#'+pageId){
+    history.replaceState(null,'','#'+pageId);
+  }
+
   window.scrollTo({top:0,behavior:'smooth'});
 }
 
@@ -1596,6 +1600,12 @@ window.addEventListener('DOMContentLoaded',()=>{
   calculateNoodles();
   calculateWingsMarinade();
   calculatePonzu();
+
+  const initialPage=window.location.hash.slice(1);
+  const initialTarget=document.getElementById(initialPage);
+  if(initialTarget && initialTarget.classList.contains('page')){
+    showPage(initialPage);
+  }
 });
 
 </script>
