@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://slurpnoodleswithme.github.io/slurp-noodles-with-me/sitemap.xml
