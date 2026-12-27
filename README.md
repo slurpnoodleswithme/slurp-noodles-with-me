@@ -10,5 +10,5 @@ Aplikacja webowa z kalkulatorami receptur, zasolenia tare, wywarów, olejów aro
 ## Struktura projektu
 * `index.html` – główna aplikacja SPA (interfejs, kalkulatory i receptury).
 * `manifest.json` oraz ikony (`icon-192.png`, `icon-512.png`) – konfiguracja aplikacji webowej / PWA.
-* `sitemap.xml` – mapa witryny dla wyszukiwarek.
+* `sitemap.xml` – mapa witryny dla wyszukiwarek.\n* `robots.txt` – reguły indeksowania i adres sitemap.\n* `catering-sushi-omakase-lodz/`, `kalkulator-tare/`, `przepisy/` – osobne podstrony SEO.
 * 
